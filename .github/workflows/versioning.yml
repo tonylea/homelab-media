@@ -14,7 +14,7 @@ on:
 jobs:
   release:
     if: ${{ !github.event.created }}
-    uses: tonylea/ci-templates/.github/workflows/versioning-common.yml@v2.1.0
+    uses: tonylea/ci-templates/.github/workflows/versioning-common.yml@v2.2.0
     permissions:
       contents: write
     with:
