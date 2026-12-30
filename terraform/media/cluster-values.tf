@@ -9,4 +9,6 @@ locals {
       for field in section.field : field.label => field.value
     }
   ]...)
+
+  internal_zone = "internal.${local.cluster_values["base-domain"]}"
 }

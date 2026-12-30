@@ -1,6 +1,6 @@
 # Terraform
 
-Each folder under `terraform/` is one Terrakube workspace, declared in `terraform/terrakube` in `homelab-platform`, and runs Terraform 1.11.3. A release that changes the folder starts a Terraform plan, which is applied once it's approved in Terrakube.
+`terraform/media` holds all of this category's Terraform, whichever providers it needs. The Terrakube workspace `homelab-media`, declared in `terraform/terrakube` in `homelab-platform`, runs it with Terraform 1.11.3. A release that changes the folder starts a Terraform plan, which is applied once it's approved in Terrakube.
 
 - `versions.tf`: the `terraform` block, with every provider pinned to an exact version.
 - `variables.tf`: the input variables.
