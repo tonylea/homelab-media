@@ -16,6 +16,7 @@
     ".terraform.lock.hcl"
   ],
   "words": [
+    "airstamp",
     "audiobookshelf",
     "automount",
     "bazarr",
@@ -36,6 +37,7 @@
     "hotio",
     "httproute",
     "igdb",
+    "imdb",
     "isdir",
     "keepalive",
     "kometa",
@@ -79,6 +81,7 @@
     "telesync",
     "tfstate",
     "tftest",
+    "thetvdb",
     "tmdb",
     "tmdbkey",
     "tonylea",
