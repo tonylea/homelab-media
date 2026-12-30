@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.1.0](https://github.com/tonylea/homelab-media/compare/v1.0.0...v1.1.0) (2026-12-30)
+
+### Features
+
+* **plex:** manage Plex's port forwards, firewall policy and plex2 name ([74a73ea](https://github.com/tonylea/homelab-media/commit/74a73eaa52612da3b367d793b400570d02e3e190))
+
+### Documentation
+
+* describe Terrakube, which now runs this repo's Terraform ([ed709ac](https://github.com/tonylea/homelab-media/commit/ed709ac78d047808e9865eac7e919f9eff9d5d74))
+
 ## 1.0.0 (2026-12-30)
 
 ### Features
