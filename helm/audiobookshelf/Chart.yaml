@@ -1,0 +1,9 @@
+apiVersion: v2
+name: audiobookshelf
+description: audiobookshelf, serving audiobooks and podcasts from the Kingston SSD over NFS
+type: application
+version: 1.0.0
+dependencies:
+  - name: audiobookshelf
+    version: 1.1.1
+    repository: https://tonylea.github.io/helm-chart-audiobookshelf

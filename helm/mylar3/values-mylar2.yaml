@@ -1,0 +1,18 @@
+nfs:
+  volumes:
+    - name: comics
+      export: samsung-t5
+      subPath: comics
+      capacity: 1T
+    - name: cache
+      export: samsung-t5
+      subPath: comics/cache
+      capacity: 1T
+
+mylar3:
+  persistence:
+    cache:
+      existingClaim: mylar2-cache
+    data:
+      - name: comics
+        existingClaim: mylar2-comics

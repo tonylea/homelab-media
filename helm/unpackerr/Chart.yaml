@@ -1,0 +1,9 @@
+apiVersion: v2
+name: unpackerr
+description: Unpackerr, extracting finished torrent downloads for the *arr apps to import
+type: application
+version: 1.0.0
+dependencies:
+  - name: unpackerr
+    version: 1.0.0
+    repository: https://tonylea.github.io/helm-chart-unpackerr

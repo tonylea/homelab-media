@@ -1,0 +1,6 @@
+global:
+  nfs:
+    server: 192.0.2.10
+    exports:
+      media1: /exports/media1
+      media2: /exports/media2

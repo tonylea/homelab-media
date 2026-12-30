@@ -1,0 +1,20 @@
+global:
+  nfs:
+    server: 192.0.2.10
+    exports:
+      sabrent: /exports/sabrent
+      samsung-t5: /exports/samsung-t5
+      samsung-t7: /exports/samsung-t7
+
+nfs:
+  volumes:
+    - name: comics
+      export: sabrent
+      subPath: comics
+      capacity: 1Gi
+
+mylar3:
+  persistence:
+    data:
+      - name: comics
+        existingClaim: mylar1-comics

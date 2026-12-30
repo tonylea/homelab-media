@@ -1,11 +1,11 @@
 {
-  "name": "homelab-category-name",
+  "name": "homelab-media",
   "version": "1.0.0",
-  "description": "The homelab's Category Name apps: [what they do together, in a few words]",
+  "description": "The homelab's media apps: finding, downloading, organising and playing films, TV, music, books and comics",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tonylea/homelab-category-name.git"
+    "url": "git+https://github.com/tonylea/homelab-media.git"
   },
   "license": "MIT",
   "scripts": {

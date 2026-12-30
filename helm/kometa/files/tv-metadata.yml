@@ -1,0 +1,43 @@
+metadata:
+  73545: # Battlestar Galactica (2003)
+    seasons:
+      0:
+        episodes:
+          1:
+            title: "Battlestar Galactica: The Miniseries (1)"
+            originally_available: "2003-12-08"
+            summary: >-
+              Forty years after the war with the Cylons, the ageing Galactica is about to become a museum
+              when the Cylons return and launch a devastating attack on the Twelve Colonies.
+            url_poster: https://image.tmdb.org/t/p/original/mBkKJW9ppIEjkD4CXGaAntekQNm.jpg
+          2:
+            title: "Battlestar Galactica: The Miniseries (2)"
+            originally_available: "2003-12-09"
+            summary: >-
+              With the Colonies in ruins, Galactica gathers the surviving ships
+              and Commander Adama and President Roslin must decide whether to fight on or run.
+            url_poster: https://image.tmdb.org/t/p/original/77kEx9Zw6yI69oCrffQc1hIGOjC.jpg
+
+  292174: # Dark Matter (2015)
+    file_poster: /posters/dark-matter-2015.jpg
+    seasons:
+      1:
+        file_poster: /posters/dark-matter-2015-season-1.jpg
+      2:
+        file_poster: /posters/dark-matter-2015-season-2.jpg
+      3:
+        file_poster: /posters/dark-matter-2015-season-3.jpg
+
+  75588: # Invasion (2005)
+    file_poster: /posters/invasion-2005.jpg
+    seasons:
+      1:
+        file_poster: /posters/invasion-2005-season-1.jpg
+
+  72239: # Oliver's Twist
+    file_poster: /posters/olivers-twist.jpg
+    seasons:
+      1:
+        file_poster: /posters/olivers-twist-season-1.jpg
+      2:
+        file_poster: /posters/olivers-twist-season-2.jpg

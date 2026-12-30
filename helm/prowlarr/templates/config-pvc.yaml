@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prowlarr-config
+  namespace: {{ .Release.Namespace }}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: {{ required "global.storageClasses.longhorn comes from the ApplicationSet" .Values.global.storageClasses.longhorn }}
+  resources:
+    requests:
+      storage: 1Gi

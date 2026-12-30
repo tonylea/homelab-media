@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ .Release.Name }}
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: keepalive
+          image: {{ .Values.image }}
+          env:
+            - name: TZ
+              value: GMT0BST,M3.5.0/1,M10.5.0
+            - name: WEEKDAY_START
+              value: {{ .Values.window.weekdayStart | quote }}
+            - name: WEEKEND_START
+              value: {{ .Values.window.weekendStart | quote }}
+            - name: END
+              value: {{ .Values.window.end | quote }}
+            - name: INTERVAL
+              value: {{ .Values.intervalSeconds | quote }}
+          command: [/bin/sh, -c]
+          args:
+            - |
+              in_window() {
+                if [ "$(date +%u)" -ge 6 ]; then start=$WEEKEND_START; else start=$WEEKDAY_START; fi
+                now=$(date +%H%M)
+                [ "$now" -ge "$start" ] && [ "$now" -lt "$END" ]
+              }
+              while true; do
+                if in_window; then
+                  for drive in /drives/*; do
+                    date | dd of="$drive/.keepalive" conv=fsync 2>/dev/null || echo "write to $drive failed"
+                  done
+                  sleep "$INTERVAL"
+                else
+                  sleep 60
+                fi
+              done
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            {{- range .Values.nfs.volumes }}
+            - name: {{ .name }}
+              mountPath: /drives/{{ .name }}
+            {{- end }}
+      volumes:
+        {{- range .Values.nfs.volumes }}
+        - name: {{ .name }}
+          persistentVolumeClaim:
+            claimName: {{ $.Release.Name }}-{{ .name }}
+        {{- end }}

@@ -1,0 +1,56 @@
+global:
+  storageClasses:
+    longhorn: ""
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: config
+      export: kingston
+      subPath: config-data/bookshelf
+      capacity: 5Gi
+    - name: books
+      export: kingston
+      subPath: Books
+      capacity: 480G
+    - name: audiobooks
+      export: kingston
+      subPath: Audio/Audiobooks
+      capacity: 480G
+
+bookshelf:
+  timezone: Europe/London
+
+  apiKey:
+    secretKeyRef:
+      name: bookshelf-api-key
+
+  postgres:
+    host: bookshelf-postgres-rw
+    username:
+      secretKeyRef:
+        name: bookshelf-postgres-app
+    password:
+      secretKeyRef:
+        name: bookshelf-postgres-app
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+
+  persistence:
+    config:
+      existingClaim: bookshelf-config
+    data:
+      - name: books
+        existingClaim: bookshelf-books
+      - name: audiobooks
+        existingClaim: bookshelf-audiobooks
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

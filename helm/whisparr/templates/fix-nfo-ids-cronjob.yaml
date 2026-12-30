@@ -1,0 +1,64 @@
+{{- $scenes := dict }}
+{{- range .Values.nfs.volumes }}
+{{- if eq .name $.Values.fixNfoIds.volume }}
+{{- $scenes = . }}
+{{- end }}
+{{- end }}
+{{- if not $scenes }}
+{{- fail "fixNfoIds.volume must name one of nfs.volumes" }}
+{{- end }}
+{{- if not (hasPrefix (printf "%s/" $scenes.mountPath) .Values.fixNfoIds.scenesDir) }}
+{{- fail "fixNfoIds.scenesDir must be a folder inside fixNfoIds.volume" }}
+{{- end }}
+# Whisparr v3 writes a TMDB ID of 0 into every scene's NFO, which makes Plex merge unrelated scenes.
+# Remove this once Whisparr is on a release with the fix from Whisparr/whisparr-next PR #173.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ .Release.Name }}-fix-nfo-ids
+  namespace: {{ .Release.Namespace }}
+spec:
+  schedule: {{ .Values.fixNfoIds.schedule | quote }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: {{ .Values.fixNfoIds.activeDeadlineSeconds }}
+      template:
+        spec:
+          restartPolicy: Never
+          enableServiceLinks: false
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: {{ .Values.fileOwner.uid }}
+            runAsGroup: {{ .Values.fileOwner.gid }}
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: fix-nfo-ids
+              image: {{ .Values.fixNfoIds.image }}
+              command: [/bin/sh, /scripts/fix-nfo-ids.sh]
+              env:
+                - name: SCENES_DIR
+                  value: {{ .Values.fixNfoIds.scenesDir }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              resources:
+                {{- toYaml .Values.fixNfoIds.resources | nindent 16 }}
+              volumeMounts:
+                - name: scripts
+                  mountPath: /scripts
+                - name: {{ $scenes.name }}
+                  mountPath: {{ $scenes.mountPath }}
+          volumes:
+            - name: scripts
+              configMap:
+                name: {{ .Release.Name }}-fix-nfo-ids
+            - name: {{ $scenes.name }}
+              persistentVolumeClaim:
+                claimName: {{ .Release.Name }}-{{ $scenes.name }}

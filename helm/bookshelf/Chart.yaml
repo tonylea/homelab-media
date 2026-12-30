@@ -1,0 +1,9 @@
+apiVersion: v2
+name: bookshelf
+description: Bookshelf, finding books and audiobooks and importing them into the libraries on the Kingston
+type: application
+version: 1.0.0
+dependencies:
+  - name: bookshelf
+    version: 2.0.1
+    repository: https://tonylea.github.io/helm-chart-bookshelf

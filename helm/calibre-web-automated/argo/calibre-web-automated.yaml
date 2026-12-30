@@ -1,0 +1,17 @@
+namespace: media
+clusterValues:
+  - value: calibre-web-automated.persistence.config.storageClassName
+    from: storageClasses.longhorn
+  - value: calibre-web-automated.persistence.library.storageClassName
+    from: storageClasses.longhorn
+  - value: calibre-web-automated.persistence.ingest.storageClassName
+    from: storageClasses.longhorn
+  - value: calibre-web-automated.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: calibre-web-automated.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: calibre-web-automated.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'calibre.internal.%s'
+syncOptions:
+  - CreateNamespace=true

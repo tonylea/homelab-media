@@ -1,0 +1,33 @@
+global:
+  storageClasses:
+    longhorn: ""
+
+prowlarr:
+  timezone: Europe/London
+
+  apiKey:
+    secretKeyRef:
+      name: prowlarr-api-key
+
+  postgres:
+    host: prowlarr-postgres-rw
+    username:
+      secretKeyRef:
+        name: prowlarr-postgres-superuser
+    password:
+      secretKeyRef:
+        name: prowlarr-postgres-superuser
+
+  resources:
+    requests:
+      cpu: 2m
+      memory: 210Mi
+
+  persistence:
+    config:
+      existingClaim: prowlarr-config
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

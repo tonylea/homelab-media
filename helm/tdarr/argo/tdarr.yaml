@@ -1,0 +1,13 @@
+namespace: media
+clusterValues:
+  - value: tdarr.persistence.database.storageClassName
+    from: storageClasses.longhorn
+  - value: tdarr.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: tdarr.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: tdarr.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'tdarr.internal.%s'
+syncOptions:
+  - CreateNamespace=true

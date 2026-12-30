@@ -1,0 +1,32 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: bookshelf-postgres
+  namespace: {{ .Release.Namespace }}
+spec:
+  instances: 1
+  enablePDB: false
+  bootstrap:
+    initdb:
+      database: readarr-main
+      owner: bookshelf
+  storage:
+    size: 3Gi
+    storageClass: {{ required "global.storageClasses.longhorn comes from the ApplicationSet" .Values.global.storageClasses.longhorn }}
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+{{- range list "readarr-log" "readarr-cache" }}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: {{ . }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  name: {{ . }}
+  owner: bookshelf
+  cluster:
+    name: bookshelf-postgres
+{{- end }}

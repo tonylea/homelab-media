@@ -1,0 +1,17 @@
+{{- $gateway := .Values.global.gateways.external }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ .Release.Name }}-public
+  namespace: {{ .Release.Namespace }}
+spec:
+  parentRefs:
+    - name: {{ required "global.gateways.external.name comes from the ApplicationSet" $gateway.name }}
+      namespace: {{ required "global.gateways.external.namespace comes from the ApplicationSet" $gateway.namespace }}
+      sectionName: web
+  hostnames:
+    - {{ printf "%s.%s" .Release.Name (required "global.baseDomain comes from the ApplicationSet" .Values.global.baseDomain) | quote }}
+  rules:
+    - backendRefs:
+        - name: {{ .Release.Name }}
+          port: 25600

@@ -1,0 +1,13 @@
+namespace: media
+clusterValues:
+  - value: nzbhydra2.persistence.config.storageClassName
+    from: storageClasses.longhorn
+  - value: nzbhydra2.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: nzbhydra2.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: nzbhydra2.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'nzbhydra2.internal.%s'
+syncOptions:
+  - CreateNamespace=true

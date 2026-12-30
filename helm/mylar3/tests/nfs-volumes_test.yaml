@@ -1,0 +1,53 @@
+suite: NFS volumes
+templates:
+  - templates/nfs-volumes.yaml
+release:
+  name: mylar1
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+  - ../values-mylar1.yaml
+tests:
+  - it: mounts the comics volume from its folder in the sabrent export
+    documentIndex: 0
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: 192.0.2.10
+            path: /exports/sabrent/comics
+  - it: binds the comics claim to its own volume
+    documentIndex: 1
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: mylar1-comics
+  - it: mounts the cache volume from its folder in the sabrent export
+    documentIndex: 2
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: 192.0.2.10
+            path: /exports/sabrent/comics/cache
+  - it: binds the cache claim to its own volume
+    documentIndex: 3
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: mylar1-cache
+  - it: refuses to render a volume whose export isn't known
+    set:
+      nfs.volumes:
+        - name: library
+          export: unknown-share
+          capacity: 1Gi
+    asserts:
+      - failedTemplate:
+          errorPattern: global.nfs.exports.unknown-share comes from the ApplicationSet
+  - it: refuses to render without the NFS server
+    set:
+      global.nfs.server: ""
+    asserts:
+      - failedTemplate:
+          errorPattern: global.nfs.server comes from the ApplicationSet

@@ -1,0 +1,9 @@
+apiVersion: v2
+name: nzbhydra2
+description: NZBHydra2, holding the Usenet indexers and serving them to Prowlarr as one
+type: application
+version: 1.0.0
+dependencies:
+  - name: nzbhydra2
+    version: 1.0.0
+    repository: https://tonylea.github.io/helm-chart-nzbhydra2

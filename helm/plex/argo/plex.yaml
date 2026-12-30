@@ -1,0 +1,18 @@
+namespace: media
+clusterValues:
+  - value: plex.advertiseUrls[0]
+    from: baseDomain
+    format: 'https://plex.internal.%s:443'
+  - value: plex.persistence.config.storageClassName
+    from: storageClasses.longhorn
+  - value: plex.service.annotations.metallb\.io/loadBalancerIPs
+    from: loadBalancerIPs.plex
+  - value: plex.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: plex.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: plex.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'plex.internal.%s'
+syncOptions:
+  - CreateNamespace=true

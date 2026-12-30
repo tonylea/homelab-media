@@ -1,0 +1,20 @@
+suite: config volume
+templates:
+  - templates/config-pvc.yaml
+release:
+  name: transmission
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+tests:
+  - it: keeps the config volume on the replicated StorageClass
+    asserts:
+      - equal:
+          path: spec.storageClassName
+          value: replicated-storage
+  - it: refuses to render without the StorageClass
+    set:
+      global.storageClasses.longhorn: ""
+    asserts:
+      - failedTemplate:
+          errorPattern: global.storageClasses.longhorn comes from the ApplicationSet

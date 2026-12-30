@@ -1,0 +1,12 @@
+{{- with .Values.backupsSize }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $.Release.Name }}-backups
+  namespace: {{ $.Release.Namespace }}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: {{ . }}
+{{- end }}

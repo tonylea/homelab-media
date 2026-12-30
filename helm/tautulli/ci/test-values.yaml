@@ -1,0 +1,5 @@
+global:
+  baseDomain: example.invalid
+
+tautulli:
+  settingsSecret: tautulli-settings

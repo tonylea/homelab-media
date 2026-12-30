@@ -1,0 +1,35 @@
+suite: config volume
+templates:
+  - templates/config-volume.yaml
+release:
+  name: recyclarr
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+tests:
+  - it: mounts the config from its folder in the kingston export
+    documentIndex: 0
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: 192.0.2.10
+            path: /exports/kingston/config-data/recyclarr
+  - it: binds the claim to its own volume
+    documentIndex: 1
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: recyclarr-config
+  - it: refuses to render a volume whose export isn't known
+    set:
+      nfs.export: unknown-share
+    asserts:
+      - failedTemplate:
+          errorPattern: global.nfs.exports.unknown-share comes from the ApplicationSet
+  - it: refuses to render without the NFS server
+    set:
+      global.nfs.server: ""
+    asserts:
+      - failedTemplate:
+          errorPattern: global.nfs.server comes from the ApplicationSet

@@ -1,0 +1,504 @@
+playlists:
+  Avatar:
+    libraries: Films, TV Programmes
+    text:
+      - tvdb_season:74852_1 # The Last Airbender
+      - tvdb_season:74852_2 # The Last Airbender
+      - tvdb_season:74852_3 # The Last Airbender
+      - tvdb_season:251085_1 # The Legend of Korra
+      - tvdb_season:251085_2 # The Legend of Korra
+      - tvdb_season:251085_3 # The Legend of Korra
+      - tvdb_season:251085_4 # The Legend of Korra
+      - tt18259538 # Avatar Aang: The Last Airbender
+      - tvdb_season:460458_1 # Seven Havens
+      - tvdb_season:460458_2 # Seven Havens
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/avatar-playlist.jpg
+
+  Babylon 5:
+    libraries: TV Programmes
+    text:
+      - tvdb_episode:70726_0_1 # The Gathering
+      - tvdb_season:70726_1
+      - tvdb_season:70726_2
+      - tvdb_season:70726_3
+      - tvdb_season:70726_4
+      - tvdb_episode:70726_0_2 # In the Beginning
+      - tvdb_episode:70726_0_3 # Thirdspace
+      - tvdb_season:70726_5
+      - tvdb_episode:70726_0_4 # The River of Souls
+      - tvdb_episode:70726_0_5 # A Call to Arms
+      - tvdb_season:71790_1 # Crusade
+      - tvdb_episode:70726_0_6 # The Legend of the Rangers
+      - tvdb_episode:70726_0_7 # The Lost Tales
+      - tvdb_episode:70726_0_12 # The Road Home
+    sync_mode: sync
+    file_poster: /posters/babylon-5-playlist.jpg
+
+  Battlestar Galactica:
+    libraries: Films, TV Programmes
+    text:
+      - tvdb_season:85040_1 # Caprica
+      - tt1704292 # Blood & Chrome
+      - tvdb_episode:73545_0_1 # The Miniseries (1)
+      - tvdb_episode:73545_0_2 # The Miniseries (2)
+      - tvdb_season:73545_1
+      - tvdb_episode:73545_2_1
+      - tvdb_episode:73545_2_2
+      - tvdb_episode:73545_2_3
+      - tvdb_episode:73545_2_4
+      - tvdb_episode:73545_2_5
+      - tvdb_episode:73545_2_6
+      - tvdb_episode:73545_2_7
+      - tvdb_episode:73545_2_8
+      - tvdb_episode:73545_2_9
+      - tvdb_episode:73545_2_10
+      - tvdb_episode:73545_2_11
+      - tvdb_episode:73545_2_12
+      - tvdb_episode:73545_2_13
+      - tvdb_episode:73545_2_14
+      - tvdb_episode:73545_2_15
+      - tvdb_episode:73545_2_16
+      - tvdb_episode:73545_2_17
+      - tt0991178 # Razor
+      - tvdb_episode:73545_2_18
+      - tvdb_episode:73545_2_19
+      - tvdb_episode:73545_2_20
+      - tt1286130 # The Plan
+      - tvdb_season:73545_3
+      - tvdb_season:73545_4
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/battlestar-galactica-playlist.jpg
+
+  Blade Runner:
+    libraries: Films, TV Programmes
+    text:
+      - tt0083658 # Blade Runner
+      - tt7428594 # Black Out 2022
+      - tvdb_season:356155_1 # Black Lotus
+      - tt7326248 # 2036: Nexus Dawn
+      - tt7387408 # 2048: Nowhere to Run
+      - tt1856101 # Blade Runner 2049
+      - tvdb_season:424855_1 # Blade Runner 2099
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/blade-runner-playlist.jpg
+
+  Buffyverse:
+    libraries: Films, TV Programmes
+    text_file: /config/buffyverse.txt
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/buffyverse-playlist.jpg
+
+  Dexter:
+    libraries: TV Programmes
+    text:
+      - tvdb_season:430780_1 # Original Sin
+      - tvdb_season:79349_1 # Dexter
+      - tvdb_season:79349_2 # Dexter
+      - tvdb_season:79349_3 # Dexter
+      - tvdb_season:79349_4 # Dexter
+      - tvdb_season:79349_5 # Dexter
+      - tvdb_season:79349_6 # Dexter
+      - tvdb_season:79349_7 # Dexter
+      - tvdb_season:79349_8 # Dexter
+      - tvdb_season:412366_1 # New Blood
+      - tvdb_season:452595_1 # Resurrection
+      - tvdb_season:452595_2 # Resurrection
+    sync_mode: sync
+    file_poster: /posters/dexter-playlist.jpg
+
+  Dominion:
+    libraries: Films, TV Programmes
+    text:
+      - tt1038686 # Legion
+      - tvdb_season:277462_1 # Dominion
+      - tvdb_season:277462_2 # Dominion
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/dominion-playlist.jpg
+
+  Downton Abbey:
+    libraries: Films, TV Programmes
+    text:
+      - tvdb_season:193131_1
+      - tvdb_season:193131_2
+      - tvdb_episode:193131_0_2 # Christmas at Downton Abbey
+      - tvdb_season:193131_3
+      - tvdb_episode:193131_0_3 # A Journey to the Highlands
+      - tvdb_season:193131_4
+      - tvdb_episode:193131_0_5 # The London Season
+      - tvdb_season:193131_5
+      - tvdb_episode:193131_0_6 # A Moorland Holiday
+      - tvdb_season:193131_6
+      - tvdb_episode:193131_0_11 # The Finale
+      - tt6398184 # Downton Abbey
+      - tt11703710 # A New Era
+      - tt31888477 # The Grand Finale
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/downton-abbey-playlist.jpg
+
+  Evil Dead:
+    libraries: Films, TV Programmes
+    text:
+      - tt0083907 # The Evil Dead
+      - tt0092991 # Evil Dead II
+      - tt0106308 # Army of Darkness
+      - tt4189022 # Ash vs Evil Dead
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/evil-dead-playlist.jpg
+
+  Fire Up the Quattro:
+    libraries: TV Programmes
+    text:
+      - tvdb_season:79177_1 # Life on Mars
+      - tvdb_season:79177_2 # Life on Mars
+      - tvdb_season:81253_1 # Ashes to Ashes
+      - tvdb_season:81253_2 # Ashes to Ashes
+      - tvdb_season:81253_3 # Ashes to Ashes
+    sync_mode: sync
+    file_poster: /posters/fire-up-the-quattro-playlist.jpg
+
+  Fullmetal Alchemist:
+    libraries: Films, TV Programmes
+    text:
+      - tvdb_season:75579_1 # Fullmetal Alchemist
+      - tt0485323 # Conqueror of Shamballa
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/fullmetal-alchemist-playlist.jpg
+
+  "Fullmetal Alchemist: Brotherhood":
+    libraries: Films, TV Programmes
+    text:
+      - tvdb_season:85249_1 # Brotherhood
+      - tt1776196 # The Sacred Star of Milos
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/fullmetal-alchemist-brotherhood-playlist.jpg
+
+  "Ghost in the Shell: Stand Alone Complex":
+    libraries: Films, TV Programmes
+    text:
+      - tvdb_season:73749_1
+      - tvdb_season:73749_2
+      - tt0856797 # Solid State Society
+      - tvdb_season:73749_3 # SAC_2045
+      - tvdb_season:73749_4 # SAC_2045
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/stand-alone-complex-playlist.jpg
+
+  Heroes:
+    libraries: TV Programmes
+    text:
+      - tvdb_season:79501_1 # Heroes
+      - tvdb_season:79501_2 # Heroes
+      - tvdb_season:79501_3 # Heroes
+      - tvdb_season:79501_4 # Heroes
+      - tvdb_season:279201_1 # Reborn
+    sync_mode: sync
+    file_poster: /posters/heroes-playlist.jpg
+
+  IT:
+    libraries: Films, TV Programmes
+    text:
+      - tvdb_episode:418424_0_13 # A Story of Derry
+      - tvdb_season:418424_1 # Welcome to Derry
+      - tt1396484 # IT
+      - tt7349950 # IT Chapter Two
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/it-playlist.jpg
+
+  Limitless:
+    libraries: Films, TV Programmes
+    text:
+      - tt1219289 # The film
+      - tvdb_season:295743_1 # The show
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/limitless-playlist.jpg
+
+  One Chicago:
+    libraries: TV Programmes
+    text_file: /config/one-chicago.txt
+    sync_mode: sync
+    name_mapping: one-chicago-playlist
+    file_poster: /posters/one-chicago-playlist.jpg
+
+  Peacemaker:
+    libraries: Films, TV Programmes
+    text:
+      - tt6334354 # The Suicide Squad
+      - tvdb_season:391153_1 # Peacemaker
+      - tvdb_season:391153_2 # Peacemaker
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/peacemaker-playlist.jpg
+
+  Reacher:
+    libraries: TV Programmes
+    text:
+      - tvdb_season:366924_1 # Reacher
+      - tvdb_season:366924_2 # Reacher
+      - tvdb_season:366924_3 # Reacher
+      - tvdb_season:366924_4 # Reacher
+      - tvdb_season:455064_1 # Neagley
+    sync_mode: sync
+    name_mapping: reacher-playlist
+    file_poster: /posters/reacher-playlist.jpg
+
+  S.W.A.T.:
+    libraries: TV Programmes
+    text:
+      - tvdb_season:328687_1 # S.W.A.T.
+      - tvdb_season:328687_2 # S.W.A.T.
+      - tvdb_season:328687_3 # S.W.A.T.
+      - tvdb_season:328687_4 # S.W.A.T.
+      - tvdb_season:328687_5 # S.W.A.T.
+      - tvdb_season:328687_6 # S.W.A.T.
+      - tvdb_season:328687_7 # S.W.A.T.
+      - tvdb_season:328687_8 # S.W.A.T.
+      - tvdb_season:463828_1 # Exiles
+    sync_mode: sync
+    file_poster: /posters/swat-playlist.jpg
+
+  Star Trek (Timeline Order):
+    libraries: Films, TV Programmes
+    text_file: /config/star-trek.txt
+    sync_mode: sync
+    radarr_add_missing: true
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/playlist/Star%20Trek%20(Timeline%20Order).jpg
+
+  The Batman:
+    libraries: Films, TV Programmes
+    text:
+      - tt1877830 # The Batman
+      - tvdb_season:417648_1 # The Penguin
+      - tt19850008 # The Batman: Part II
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/the-batman-playlist.jpg
+
+  The Blacklist:
+    libraries: TV Programmes
+    text:
+      - tvdb_season:266189_1
+      - tvdb_season:266189_2
+      - tvdb_season:266189_3
+      - tvdb_episode:266189_4_1
+      - tvdb_episode:266189_4_2
+      - tvdb_episode:266189_4_3
+      - tvdb_episode:266189_4_4
+      - tvdb_episode:266189_4_5
+      - tvdb_episode:266189_4_6
+      - tvdb_episode:266189_4_7
+      - tvdb_episode:266189_4_8
+      - tvdb_episode:266189_4_9
+      - tvdb_episode:266189_4_10
+      - tvdb_episode:266189_4_11
+      - tvdb_episode:266189_4_12
+      - tvdb_episode:266189_4_13
+      - tvdb_episode:266189_4_14
+      - tvdb_episode:266189_4_15
+      - tvdb_season:311903_1 # Redemption
+      - tvdb_episode:266189_4_16
+      - tvdb_episode:266189_4_17
+      - tvdb_episode:266189_4_18
+      - tvdb_episode:266189_4_19
+      - tvdb_episode:266189_4_20
+      - tvdb_episode:266189_4_21
+      - tvdb_episode:266189_4_22
+      - tvdb_season:266189_5
+      - tvdb_season:266189_6
+      - tvdb_season:266189_7
+      - tvdb_season:266189_8
+      - tvdb_season:266189_9
+      - tvdb_season:266189_10
+    sync_mode: sync
+    file_poster: /posters/the-blacklist-playlist.jpg
+
+  The Boys:
+    libraries: TV Programmes
+    text:
+      - tvdb_season:355567_1 # The Boys
+      - tvdb_season:355567_2 # The Boys
+      - tvdb_season:413188_1 # Diabolical
+      - tvdb_season:355567_3 # The Boys
+      - tvdb_season:417909_1 # Gen V
+      - tvdb_season:355567_4 # The Boys
+      - tvdb_season:417909_2 # Gen V
+      - tvdb_season:355567_5 # The Boys
+    sync_mode: sync
+    file_poster: /posters/the-boys-playlist.jpg
+
+  The Dark Crystal:
+    libraries: Films, TV Programmes
+    text:
+      - tvdb_season:361549_1 # Age of Resistance
+      - tt0083791 # The Dark Crystal
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/the-dark-crystal-playlist.jpg
+
+  The Terminal List:
+    libraries: TV Programmes
+    text:
+      - tvdb_season:464185_1 # Dark Wolf
+      - tvdb_season:399917_1 # The Terminal List
+      - tvdb_season:399917_2 # The Terminal List
+    sync_mode: sync
+    file_poster: /posters/the-terminal-list-playlist.jpg
+
+  The Walking Dead:
+    libraries: TV Programmes
+    text:
+      - tvdb_episode:411314_1_2 # Tales
+      - tvdb_season:290853_1 # Fear
+      - tvdb_season:290853_2 # Fear
+      - tvdb_season:290853_3 # Fear
+      - tvdb_episode:411314_1_6 # Tales
+      - tvdb_season:153021_1 # The Walking Dead
+      - tvdb_season:153021_2 # The Walking Dead
+      - tvdb_season:153021_3 # The Walking Dead
+      - tvdb_episode:411314_1_1 # Tales
+      - tvdb_season:153021_4 # The Walking Dead
+      - tvdb_season:153021_5 # The Walking Dead
+      - tvdb_season:153021_6 # The Walking Dead
+      - tvdb_season:153021_7 # The Walking Dead
+      - tvdb_season:153021_8 # The Walking Dead
+      - tvdb_season:290853_4 # Fear
+      - tvdb_episode:411314_1_3 # Tales
+      - tvdb_season:290853_5 # Fear
+      - tvdb_episode:153021_9_1 # The Walking Dead
+      - tvdb_episode:153021_9_2 # The Walking Dead
+      - tvdb_episode:153021_9_3 # The Walking Dead
+      - tvdb_episode:153021_9_4 # The Walking Dead
+      - tvdb_episode:153021_9_5 # The Walking Dead
+      - tvdb_season:290853_6 # Fear
+      - tvdb_season:290853_7 # Fear
+      - tvdb_episode:411314_1_4 # Tales
+      - tvdb_season:372787_1 # World Beyond
+      - tvdb_season:372787_2 # World Beyond
+      - tvdb_episode:153021_9_6 # The Walking Dead
+      - tvdb_episode:153021_9_7 # The Walking Dead
+      - tvdb_episode:153021_9_8 # The Walking Dead
+      - tvdb_episode:153021_9_9 # The Walking Dead
+      - tvdb_episode:153021_9_10 # The Walking Dead
+      - tvdb_episode:153021_9_11 # The Walking Dead
+      - tvdb_episode:153021_9_12 # The Walking Dead
+      - tvdb_episode:153021_9_13 # The Walking Dead
+      - tvdb_episode:153021_9_14 # The Walking Dead
+      - tvdb_episode:153021_9_15 # The Walking Dead
+      - tvdb_episode:153021_9_16 # The Walking Dead
+      - tvdb_season:153021_10 # The Walking Dead
+      - tvdb_episode:153021_11_1 # The Walking Dead
+      - tvdb_episode:153021_11_2 # The Walking Dead
+      - tvdb_episode:153021_11_3 # The Walking Dead
+      - tvdb_episode:153021_11_4 # The Walking Dead
+      - tvdb_episode:153021_11_5 # The Walking Dead
+      - tvdb_episode:153021_11_6 # The Walking Dead
+      - tvdb_episode:153021_11_7 # The Walking Dead
+      - tvdb_episode:153021_11_8 # The Walking Dead
+      - tvdb_episode:153021_11_9 # The Walking Dead
+      - tvdb_episode:153021_11_10 # The Walking Dead
+      - tvdb_episode:153021_11_11 # The Walking Dead
+      - tvdb_episode:153021_11_12 # The Walking Dead
+      - tvdb_season:290853_8 # Fear
+      - tvdb_episode:153021_11_13 # The Walking Dead
+      - tvdb_episode:153021_11_14 # The Walking Dead
+      - tvdb_episode:153021_11_15 # The Walking Dead
+      - tvdb_episode:153021_11_16 # The Walking Dead
+      - tvdb_episode:153021_11_17 # The Walking Dead
+      - tvdb_episode:153021_11_18 # The Walking Dead
+      - tvdb_episode:153021_11_19 # The Walking Dead
+      - tvdb_episode:153021_11_20 # The Walking Dead
+      - tvdb_episode:153021_11_21 # The Walking Dead
+      - tvdb_episode:153021_11_22 # The Walking Dead
+      - tvdb_episode:153021_11_23 # The Walking Dead
+      - tvdb_episode:153021_11_24 # The Walking Dead
+      - tvdb_season:427202_1 # The Ones Who Live
+      - tvdb_season:427464_1 # Daryl Dixon
+      - tvdb_season:427464_2 # Daryl Dixon
+      - tvdb_season:427464_3 # Daryl Dixon
+      - tvdb_season:427464_4 # Daryl Dixon
+      - tvdb_episode:411314_1_5 # Tales
+      - tvdb_season:417549_1 # Dead City
+      - tvdb_season:417549_2 # Dead City
+      - tvdb_season:417549_3 # Dead City
+    sync_mode: sync
+    name_mapping: the-walking-dead-playlist
+    file_poster: /posters/the-walking-dead-playlist.jpg
+
+  The X-Files:
+    libraries: Films, TV Programmes
+    text:
+      - tvdb_season:77398_1 # The X-Files
+      - tvdb_season:77398_2 # The X-Files
+      - tvdb_season:77398_3 # The X-Files
+      - tvdb_season:77398_4 # The X-Files
+      - tvdb_season:70940_1 # Millennium
+      - tvdb_season:77398_5 # The X-Files
+      - tvdb_season:70940_2 # Millennium
+      - tt0120902 # Fight the Future
+      - tvdb_season:77398_6 # The X-Files
+      - tvdb_season:70940_3 # Millennium
+      - tvdb_season:77398_7 # The X-Files
+      - tvdb_season:77398_8 # The X-Files
+      - tvdb_season:76245_1 # The Lone Gunmen
+      - tvdb_season:77398_9 # The X-Files
+      - tt0443701 # I Want to Believe
+      - tvdb_season:77398_10 # The X-Files
+      - tvdb_season:77398_11 # The X-Files
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/the-x-files-playlist.jpg
+
+  Tron:
+    libraries: Films, TV Programmes
+    text:
+      - tt0084827 # Tron
+      - tvdb_episode:258480_0_1 # Uprising: Beck's Beginning
+      - tvdb_season:258480_1 # Uprising
+      - tt1104001 # Legacy
+      - tt6604188 # Ares
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/tron-playlist.jpg
+
+  Twin Peaks:
+    libraries: Films, TV Programmes
+    text:
+      - tvdb_season:70533_1
+      - tvdb_season:70533_2
+      - tt0105665 # Fire Walk with Me
+      - tt5334704 # The Missing Pieces
+      - tvdb_season:70533_3 # The Return
+    sync_mode: sync
+    radarr_add_missing: true
+    file_poster: /posters/twin-peaks-playlist.jpg
+
+  Yellowstone:
+    libraries: TV Programmes
+    text:
+      - tvdb_season:396390_1 # 1883
+      - tvdb_season:416491_1 # 1923
+      - tvdb_season:416491_2 # 1923
+      - tvdb_season:464787_1 # 1944
+      - tvdb_season:341164_1 # Yellowstone
+      - tvdb_season:341164_2 # Yellowstone
+      - tvdb_season:341164_3 # Yellowstone
+      - tvdb_season:341164_4 # Yellowstone
+      - tvdb_season:341164_5 # Yellowstone
+      - tvdb_season:463433_1 # Marshals
+      - tvdb_season:463308_1 # Dutton Ranch
+      - tvdb_season:463433_2 # Marshals
+    sync_mode: sync
+    name_mapping: yellowstone-playlist
+    file_poster: /posters/yellowstone-playlist.jpg

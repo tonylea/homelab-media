@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-fix-nfo-ids
+  namespace: {{ .Release.Namespace }}
+data:
+  fix-nfo-ids.sh: |
+    {{- .Files.Get "files/fix-nfo-ids.sh" | nindent 4 }}

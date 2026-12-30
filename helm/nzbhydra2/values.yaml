@@ -1,0 +1,42 @@
+nzbhydra2:
+  timezone: Europe/London
+
+  apiKey:
+    secretKeyRef:
+      name: nzbhydra2
+
+  auth:
+    username:
+      secretKeyRef:
+        name: nzbhydra2
+    password:
+      secretKeyRef:
+        name: nzbhydra2
+
+  indexers:
+    - name: Usenet-Crawler
+      host: https://www.usenet-crawler.com
+      apiKey:
+        secretKeyRef:
+          name: nzbhydra2
+          key: indexer-usenet-crawler
+    - name: NZBFinder
+      host: https://nzbfinder.ws
+      apiKey:
+        secretKeyRef:
+          name: nzbhydra2
+          key: indexer-nzb-finder
+
+  resources:
+    requests:
+      cpu: 5m
+      memory: 350Mi
+
+  persistence:
+    config:
+      size: 5Gi
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

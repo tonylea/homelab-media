@@ -1,0 +1,9 @@
+apiVersion: v2
+name: tdarr
+description: The Tdarr server, queueing transcodes and health checks of the TV and movie libraries
+type: application
+version: 1.0.0
+dependencies:
+  - name: tdarr
+    version: 1.0.1
+    repository: https://tonylea.github.io/helm-chart-tdarr

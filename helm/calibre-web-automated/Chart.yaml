@@ -1,0 +1,9 @@
+apiVersion: v2
+name: calibre-web-automated
+description: Calibre-Web-Automated, with its databases on Longhorn and its books on the Kingston SSD over NFS
+type: application
+version: 1.0.0
+dependencies:
+  - name: calibre-web-automated
+    version: 1.2.0
+    repository: https://tonylea.github.io/helm-chart-calibre-web-automated

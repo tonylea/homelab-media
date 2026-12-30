@@ -1,0 +1,42 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-claim-admin
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: claim-admin
+          image: {{ .Values.claimAdmin.image }}
+          command:
+            - /bin/sh
+            - -c
+            - |
+              url=http://{{ .Release.Name }}:25600
+              until curl -fsS -o /dev/null "$url/actuator/health"; do sleep 5; done
+              claimed=$(curl -fsS "$url/api/v1/claim")
+              echo "GET /api/v1/claim: $claimed"
+              [ "$claimed" = true ] && exit 0
+              curl -fsS -o /dev/null -X POST -H "X-Komga-Email: $KOMGA_EMAIL" -H "X-Komga-Password: $KOMGA_PASSWORD" "$url/api/v1/claim"
+              echo "POST /api/v1/claim: done"
+          env:
+            - name: KOMGA_EMAIL
+              valueFrom:
+                secretKeyRef:
+                  name: komga-admin
+                  key: username
+            - name: KOMGA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: komga-admin
+                  key: password
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi

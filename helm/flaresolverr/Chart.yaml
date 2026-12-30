@@ -1,0 +1,9 @@
+apiVersion: v2
+name: flaresolverr
+description: FlareSolverr, getting Prowlarr's requests to Cloudflare-protected indexers past their challenges
+type: application
+version: 1.0.0
+dependencies:
+  - name: flaresolverr
+    version: 1.0.0
+    repository: https://tonylea.github.io/helm-chart-flaresolverr

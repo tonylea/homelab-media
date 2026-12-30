@@ -1,8 +1,6 @@
-# homelab-category-name
+# homelab-media
 
 This repo is one category of the homelab: its apps' charts, the Terraform and Ansible only those apps need, and their tests.
-
-If `docs/scaffolding-instructions.md` exists, the repo is fresh from the template: work through it first.
 
 ## The platform and this repo
 

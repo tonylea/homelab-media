@@ -1,0 +1,46 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-create-admin
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: create-admin
+          image: {{ .Values.createAdmin.image }}
+          command:
+            - /bin/sh
+            - -c
+            - |
+              url=http://{{ .Release.Name }}:8080
+              until curl -fsS -o /dev/null "$url/api/heartbeat"; do sleep 5; done
+              token=$(curl -sS -D - -o /dev/null "$url/api/heartbeat" | grep -i '^set-cookie: romm_csrftoken=' | sed 's/^[^=]*=\([^;]*\).*/\1/')
+              response=$(curl -sS -w '\n%{http_code}' -H "Cookie: romm_csrftoken=$token" -H "X-CSRFToken: $token" -H 'Content-Type: application/json' --data @/admin/body.json "$url/api/users")
+              status=$(echo "$response" | tail -n 1)
+              body=$(echo "$response" | sed '$d')
+              echo "POST /api/users: $status"
+              [ "$status" = 201 ] && exit 0
+              [ "$status" = 403 ] && [ "$body" = '{"detail":"Forbidden"}' ] && exit 0
+              echo "$body"
+              exit 1
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+          volumeMounts:
+            - name: admin
+              mountPath: /admin
+              readOnly: true
+      volumes:
+        - name: admin
+          secret:
+            secretName: romm-admin
+            items:
+              - key: body.json
+                path: body.json

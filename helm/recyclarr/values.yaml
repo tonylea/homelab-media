@@ -1,0 +1,383 @@
+global:
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  export: kingston
+  subPath: config-data/recyclarr
+  capacity: 1Gi
+
+recyclarr:
+  env:
+    - name: SONARR_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: sonarr-api-key
+          key: api-key
+    - name: RADARR_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: radarr-api-key
+          key: api-key
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+
+  persistence:
+    existingClaim: recyclarr-config
+
+  configs:
+    sonarr.yml: |
+      sonarr:
+        sonarr:
+          base_url: http://sonarr:8989
+          api_key: !env_var SONARR_API_KEY
+          delete_old_custom_formats: true
+
+          The anime table is the only one that covers SD. Sizes are MB per minute of runtime.
+          quality_definition:
+            type: anime
+            qualities:
+              - name: SDTV
+                min: 1.1
+                max: 7.8
+                preferred: 3.3
+              - name: WEBRip-480p
+                min: 1.7
+                max: 8.9
+                preferred: 4.4
+              - name: WEBDL-480p
+                min: 2.2
+                max: 8.9
+                preferred: 6.7
+              - name: DVD
+                min: 2.2
+                max: 11.1
+                preferred: 6.7
+              - name: Bluray-480p
+                min: 2.2
+                max: 11.1
+                preferred: 6.7
+              - name: Bluray-576p
+                min: 2.2
+                max: 12.2
+                preferred: 7.8
+              - name: HDTV-720p
+                min: 7.8
+                max: 34.1
+                preferred: 17.8
+              - name: HDTV-1080p
+                min: 15.6
+                max: 56.9
+                preferred: 34.1
+              - name: WEBRip-720p
+                min: 7.8
+                max: 27.3
+                preferred: 13.3
+              - name: WEBDL-720p
+                min: 11.1
+                max: 34.1
+                preferred: 22.8
+              - name: Bluray-720p
+                min: 15.6
+                max: 41
+                preferred: 27.3
+              - name: WEBRip-1080p
+                min: 12.8
+                max: 51.2
+                preferred: 34
+              - name: WEBDL-1080p
+                min: 12.5
+                max: 68
+                preferred: 55
+              - name: Bluray-1080p
+                min: 34
+                max: 68
+                preferred: 51.2
+              - name: HDTV-2160p
+                min: 51.2
+                max: 128
+                preferred: 85.3
+              - name: WEBRip-2160p
+                min: 51.2
+                max: 128
+                preferred: 85.3
+              - name: WEBDL-2160p
+                min: 68.3
+                max: 170.7
+                preferred: 128
+              - name: Bluray-2160p
+                min: 128
+                max: 213.3
+                preferred: 170.7
+
+          quality_profiles:
+            - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+              reset_unmatched_scores:
+                enabled: true
+            - name: SD
+              upgrade:
+                allowed: true
+                until_quality: WEB 480p
+              qualities:
+                - name: Bluray-576p
+                - name: Bluray-480p
+                - name: DVD
+                - name: WEB 480p
+                  qualities:
+                    - WEBDL-480p
+                    - WEBRip-480p
+                - name: SDTV
+            - name: HD - 720p/1080p
+              upgrade:
+                allowed: true
+                until_quality: HDTV-1080p
+              qualities:
+                - name: Bluray-1080p Remux
+                  enabled: false
+                - name: Bluray-1080p
+                - name: WEB 1080p
+                  qualities:
+                    - WEBDL-1080p
+                    - WEBRip-1080p
+                - name: Bluray-720p
+                - name: WEB 720p
+                  qualities:
+                    - WEBDL-720p
+                    - WEBRip-720p
+                - name: HDTV-1080p
+                - name: HDTV-720p
+            - name: HD-720p
+              upgrade:
+                allowed: true
+                until_quality: WEB 720p
+            - name: HD-1080p
+              upgrade:
+                allowed: true
+                until_quality: WEB 1080p
+              qualities:
+                - name: Bluray-1080p Remux
+                  enabled: false
+                - name: Bluray-1080p
+                - name: WEB 1080p
+                  qualities:
+                    - WEBDL-1080p
+                    - WEBRip-1080p
+                - name: HDTV-1080p
+            - name: Ultra-HD
+              upgrade:
+                allowed: true
+                until_quality: HDTV-2160p
+              qualities:
+                - name: Bluray-2160p Remux
+                  enabled: false
+                - name: Bluray-2160p
+                - name: WEB 2160p
+                  qualities:
+                    - WEBDL-2160p
+                    - WEBRip-2160p
+                - name: HDTV-2160p
+
+          custom_format_groups:
+            add:
+              - trash_id: 158188097a58d7687dee647e04af0da3 # [Optional] Golden Rule HD
+                assign_scores_to:
+                  - name: WEB-1080p
+              - trash_id: 59c3af66780d08332fdc64e68297098f # [Unwanted] Unwanted Formats
+                assign_scores_to:
+                  - name: WEB-1080p
+                  - name: Ultra-HD
+
+          media_naming:
+            series: plex-tvdb
+            season: default
+            episodes:
+              rename: true
+              standard: default
+              daily: default
+              anime: default
+
+    radarr.yml: |
+      radarr:
+        radarr:
+          base_url: http://radarr:7878
+          api_key: !env_var RADARR_API_KEY
+          delete_old_custom_formats: true
+
+          # The anime table is the only one that covers SD. Sizes are MB per minute of runtime.
+          quality_definition:
+            type: anime
+            qualities:
+              - name: SDTV
+                min: 1.25
+                max: 8.5
+                preferred: 4.3
+              - name: DVD
+                max: 17
+                preferred: 14
+              - name: DVD-R
+                max: 17
+                preferred: 14
+              - name: WEBDL-480p
+                max: 17
+                preferred: 14
+              - name: WEBRip-480p
+                max: 17
+                preferred: 14
+              - name: Bluray-480p
+                max: 17
+                preferred: 14
+              - name: Bluray-576p
+                max: 17
+                preferred: 14
+              - name: HDTV-720p
+                min: 8.5
+                max: 34
+                preferred: 17
+              - name: WEBRip-720p
+                min: 8.5
+                max: 25.6
+                preferred: 12.8
+              - name: WEBDL-720p
+                min: 12.8
+                max: 34
+                preferred: 17
+              - name: Bluray-720p
+                min: 17
+                max: 34
+                preferred: 25.6
+              - name: HDTV-1080p
+                min: 17
+                max: 51.2
+                preferred: 34
+              - name: WEBRip-1080p
+                min: 12.8
+                max: 51.2
+                preferred: 34
+              - name: WEBDL-1080p
+                min: 12.5
+                max: 68
+                preferred: 55
+              - name: Bluray-1080p
+                min: 34
+                max: 68
+                preferred: 51.2
+              - name: HDTV-2160p
+                min: 51.2
+                max: 128
+                preferred: 85.3
+              - name: WEBDL-2160p
+                min: 68.3
+                max: 170.7
+                preferred: 128
+              - name: WEBRip-2160p
+                min: 51.2
+                max: 128
+                preferred: 85.3
+              - name: Bluray-2160p
+                min: 128
+                max: 213.3
+                preferred: 170.7
+
+          quality_profiles:
+            - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB
+              upgrade:
+                allowed: true
+                until_quality: WEB 1080p
+              reset_unmatched_scores:
+                enabled: true
+            - name: SD
+              upgrade:
+                allowed: true
+                until_quality: WEB 480p
+              qualities:
+                - name: Bluray-576p
+                - name: Bluray-480p
+                - name: WEB 480p
+                  qualities:
+                    - WEBDL-480p
+                    - WEBRip-480p
+                - name: DVD-R
+                  enabled: false
+                - name: DVD
+                - name: SDTV
+                - name: DVDSCR
+                  enabled: false
+                - name: REGIONAL
+                  enabled: false
+                - name: TELECINE
+                  enabled: false
+                - name: TELESYNC
+                  enabled: false
+                - name: CAM
+                  enabled: false
+                - name: WORKPRINT
+                  enabled: false
+            - name: HD - 720p/1080p
+              upgrade:
+                allowed: true
+                until_quality: HDTV-1080p
+              qualities:
+                - name: Remux-1080p
+                  enabled: false
+                - name: Bluray-1080p
+                - name: WEB 1080p
+                  qualities:
+                    - WEBDL-1080p
+                    - WEBRip-1080p
+                - name: HDTV-1080p
+                - name: Bluray-720p
+                - name: WEB 720p
+                  qualities:
+                    - WEBDL-720p
+                    - WEBRip-720p
+                - name: HDTV-720p
+            - name: HD-720p
+              upgrade:
+                allowed: true
+                until_quality: WEB 720p
+            - name: HD-1080p
+              upgrade:
+                allowed: true
+                until_quality: WEB 1080p
+              qualities:
+                - name: Remux-1080p
+                  enabled: false
+                - name: Bluray-1080p
+                - name: WEB 1080p
+                  qualities:
+                    - WEBDL-1080p
+                    - WEBRip-1080p
+                - name: HDTV-1080p
+            - name: Ultra-HD
+              upgrade:
+                allowed: true
+                until_quality: HDTV-2160p
+              qualities:
+                - name: Remux-2160p
+                  enabled: false
+                - name: Bluray-2160p
+                - name: WEB 2160p
+                  qualities:
+                    - WEBDL-2160p
+                    - WEBRip-2160p
+                - name: HDTV-2160p
+
+          custom_format_groups:
+            add:
+              - trash_id: f8bf8eab4617f12dfdbd16303d8da245 # [Optional] Golden Rule HD
+                assign_scores_to:
+                  - name: HD Bluray + WEB
+              - trash_id: a3ac6af01d78e4f21fcb75f601ac96df # [Unwanted] Unwanted Formats
+                assign_scores_to:
+                  - name: HD Bluray + WEB
+                  - name: Ultra-HD
+
+          media_naming:
+            folder: plex-tmdb
+            movie:
+              rename: true
+              standard: plex-tmdb

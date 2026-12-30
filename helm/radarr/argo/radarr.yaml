@@ -1,0 +1,11 @@
+namespace: media
+clusterValues:
+  - value: radarr.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: radarr.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: radarr.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'radarr.internal.%s'
+syncOptions:
+  - CreateNamespace=true

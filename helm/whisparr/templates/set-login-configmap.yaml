@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-set-login
+  namespace: {{ .Release.Namespace }}
+data:
+  set-login.py: |
+    {{- .Files.Get "files/set-login.py" | nindent 4 }}

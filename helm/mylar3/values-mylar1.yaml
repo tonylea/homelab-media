@@ -1,0 +1,18 @@
+nfs:
+  volumes:
+    - name: comics
+      export: sabrent
+      subPath: comics
+      capacity: 2T
+    - name: cache
+      export: sabrent
+      subPath: comics/cache
+      capacity: 2T
+
+mylar3:
+  persistence:
+    cache:
+      existingClaim: mylar1-cache
+    data:
+      - name: comics
+        existingClaim: mylar1-comics

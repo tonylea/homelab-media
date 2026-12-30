@@ -1,0 +1,11 @@
+namespace: media
+clusterValues:
+  - value: bazarr.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: bazarr.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: bazarr.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'bazarr.internal.%s'
+syncOptions:
+  - CreateNamespace=true

@@ -1,0 +1,15 @@
+namespace: media
+clusterValues:
+  - value: audiobookshelf.persistence.config.storageClassName
+    from: storageClasses.longhorn
+  - value: audiobookshelf.persistence.metadata.storageClassName
+    from: storageClasses.longhorn
+  - value: audiobookshelf.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: audiobookshelf.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: audiobookshelf.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'audiobooks.internal.%s'
+syncOptions:
+  - CreateNamespace=true

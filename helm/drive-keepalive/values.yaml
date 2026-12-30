@@ -1,0 +1,27 @@
+global:
+  nfs:
+    server: ""
+    exports: {}
+
+image: docker.io/library/busybox:1.37.0
+
+nfs:
+  volumes:
+    - name: media-1
+      export: media1
+      capacity: 18T
+    - name: media-2
+      export: media2
+      capacity: 18T
+
+window:
+  weekdayStart: "1530"
+  weekendStart: "0900"
+  end: "2100"
+
+intervalSeconds: 3
+
+resources:
+  requests:
+    cpu: 3m
+    memory: 3Mi

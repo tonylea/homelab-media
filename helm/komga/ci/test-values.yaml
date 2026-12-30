@@ -1,0 +1,6 @@
+global:
+  baseDomain: example.invalid
+  gateways:
+    external:
+      name: external-gateway
+      namespace: gateway-namespace

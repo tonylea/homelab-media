@@ -1,0 +1,19 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: seerr-postgres
+  namespace: {{ .Release.Namespace }}
+spec:
+  instances: 1
+  enablePDB: false
+  bootstrap:
+    initdb:
+      database: seerr
+      owner: seerr
+  storage:
+    size: 5Gi
+    storageClass: {{ required "global.storageClasses.longhorn comes from the ApplicationSet" .Values.global.storageClasses.longhorn }}
+  resources:
+    requests:
+      cpu: 13m
+      memory: 80Mi

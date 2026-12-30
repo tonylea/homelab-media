@@ -1,0 +1,94 @@
+suite: NFS volumes
+templates:
+  - templates/nfs-volumes.yaml
+release:
+  name: unpackerr
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+tests:
+  - it: mounts the tv-shows volume from its folder in the media1 export
+    documentIndex: 0
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: 192.0.2.10
+            path: /exports/media1/Video/tv-shows
+  - it: binds the tv-shows claim to its own volume
+    documentIndex: 1
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: unpackerr-tv-shows
+  - it: mounts the movies volume from its folder in the media2 export
+    documentIndex: 2
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: 192.0.2.10
+            path: /exports/media2/Video/movies
+  - it: binds the movies claim to its own volume
+    documentIndex: 3
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: unpackerr-movies
+  - it: mounts the music volume from its folder in the crucial export
+    documentIndex: 4
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: 192.0.2.10
+            path: /exports/crucial/music
+  - it: binds the music claim to its own volume
+    documentIndex: 5
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: unpackerr-music
+  - it: mounts the books volume from its folder in the kingston export
+    documentIndex: 6
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: 192.0.2.10
+            path: /exports/kingston/Books
+  - it: binds the books claim to its own volume
+    documentIndex: 7
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: unpackerr-books
+  - it: mounts the audiobooks volume from its folder in the kingston export
+    documentIndex: 8
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: 192.0.2.10
+            path: /exports/kingston/Audio/Audiobooks
+  - it: binds the audiobooks claim to its own volume
+    documentIndex: 9
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: unpackerr-audiobooks
+  - it: refuses to render a volume whose export isn't known
+    set:
+      nfs.volumes:
+        - name: library
+          export: unknown-share
+          capacity: 1Gi
+    asserts:
+      - failedTemplate:
+          errorPattern: global.nfs.exports.unknown-share comes from the ApplicationSet
+  - it: refuses to render without the NFS server
+    set:
+      global.nfs.server: ""
+    asserts:
+      - failedTemplate:
+          errorPattern: global.nfs.server comes from the ApplicationSet

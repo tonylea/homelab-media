@@ -1,0 +1,49 @@
+suite: NFS volumes
+templates:
+  - templates/volumes.yaml
+release:
+  name: kometa
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+tests:
+  - it: mounts the assets volume from its folder in the kingston export
+    documentIndex: 0
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: 192.0.2.10
+            path: /exports/kingston/config-data/kometa/assets
+  - it: binds the assets claim to its own volume
+    documentIndex: 1
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: kometa-assets
+  - it: mounts the backups volume from its folder in the kingston export
+    documentIndex: 2
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: 192.0.2.10
+            path: /exports/kingston/config-data/kometa/backups
+  - it: binds the backups claim to its own volume
+    documentIndex: 3
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: kometa-backups
+  - it: refuses to render a volume whose export isn't known
+    set:
+      nfs.volumes.assets.export: unknown-share
+    asserts:
+      - failedTemplate:
+          errorPattern: global.nfs.exports.unknown-share comes from the ApplicationSet
+  - it: refuses to render without the NFS server
+    set:
+      global.nfs.server: ""
+    asserts:
+      - failedTemplate:
+          errorPattern: global.nfs.server comes from the ApplicationSet

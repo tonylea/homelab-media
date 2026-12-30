@@ -1,0 +1,11 @@
+namespace: media
+clusterValues:
+  - value: bookshelf.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: bookshelf.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: bookshelf.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'bookshelf.internal.%s'
+syncOptions:
+  - CreateNamespace=true

@@ -1,0 +1,50 @@
+global:
+  storageClasses:
+    longhorn: ""
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: config
+      export: kingston
+      subPath: config-data/lidarr
+      capacity: 20Gi
+    - name: music
+      export: crucial
+      subPath: music
+      capacity: 1000G
+
+lidarr:
+  timezone: Europe/London
+
+  apiKey:
+    secretKeyRef:
+      name: lidarr-api-key
+
+  postgres:
+    host: lidarr-postgres-rw
+    username:
+      secretKeyRef:
+        name: lidarr-postgres-app
+    password:
+      secretKeyRef:
+        name: lidarr-postgres-app
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+
+  persistence:
+    config:
+      existingClaim: lidarr-config
+    data:
+      - name: music
+        existingClaim: lidarr-music
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

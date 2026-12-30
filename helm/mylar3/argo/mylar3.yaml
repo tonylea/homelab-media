@@ -1,0 +1,15 @@
+namespace: media
+valueFiles:
+  - values-mylar3.yaml
+clusterValues:
+  - value: mylar3.persistence.config.storageClassName
+    from: storageClasses.longhorn
+  - value: mylar3.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: mylar3.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: mylar3.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'mylar3.internal.%s'
+syncOptions:
+  - CreateNamespace=true

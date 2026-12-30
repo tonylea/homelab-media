@@ -1,0 +1,9 @@
+apiVersion: v2
+name: mylar3
+description: Mylar3, finding comics and importing them into one drive's library; an instance per drive, since Mylar3 takes one comic location
+type: application
+version: 1.0.0
+dependencies:
+  - name: mylar3
+    version: 2.2.1
+    repository: https://tonylea.github.io/helm-chart-mylar3

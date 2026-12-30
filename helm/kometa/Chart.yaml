@@ -1,0 +1,9 @@
+apiVersion: v2
+name: kometa
+description: Kometa, managing Plex's collections, overlays, playlists and metadata
+type: application
+version: 1.0.0
+dependencies:
+  - name: kometa
+    version: 1.2.0
+    repository: https://tonylea.github.io/helm-chart-kometa

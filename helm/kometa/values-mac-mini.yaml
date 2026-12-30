@@ -1,0 +1,41 @@
+nfs:
+  volumes:
+    backups: null
+
+backupsSize: 1Gi
+
+plex:
+  url: null
+  internalName: plex2
+
+kometa:
+  secretEnv: kometa-mac-mini-env
+
+  schedule: "0 1 * * *"
+
+  assets:
+    existingClaim: kometa-mac-mini-assets
+
+  backups:
+    existingClaim: kometa-mac-mini-backups
+
+  extraVolumes:
+    - name: posters
+      projected:
+        sources:
+          - configMap: {name: kometa-mac-mini-posters-0}
+          - configMap: {name: kometa-mac-mini-posters-1}
+          - configMap: {name: kometa-mac-mini-posters-2}
+          - configMap: {name: kometa-mac-mini-posters-3}
+          - configMap: {name: kometa-mac-mini-posters-4}
+          - configMap: {name: kometa-mac-mini-posters-5}
+          - configMap: {name: kometa-mac-mini-posters-6}
+          - configMap: {name: kometa-mac-mini-posters-7}
+          - configMap: {name: kometa-mac-mini-posters-8}
+          - configMap: {name: kometa-mac-mini-posters-9}
+          - configMap: {name: kometa-mac-mini-posters-10}
+          - configMap: {name: kometa-mac-mini-posters-11}
+          - configMap: {name: kometa-mac-mini-posters-12}
+          - configMap: {name: kometa-mac-mini-posters-13}
+          - configMap: {name: kometa-mac-mini-posters-14}
+          - configMap: {name: kometa-mac-mini-posters-15}

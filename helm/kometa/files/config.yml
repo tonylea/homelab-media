@@ -1,0 +1,123 @@
+plex:
+  url: <<plexurl>>
+  token: <<plextoken>>
+  clean_bundles: true
+  empty_trash: true
+  optimize: true
+
+tmdb:
+  apikey: <<tmdbkey>>
+
+mdblist:
+  apikey: <<mdblistkey>>
+
+radarr:
+  url: http://radarr:7878
+  token: <<radarrkey>>
+  root_folder_path: /data/movies/library
+  quality_profile: HD Bluray + WEB
+  availability: released
+  monitor: true
+  search: true
+  tag: kometa
+  add_missing: false
+  add_existing: false
+  upgrade_existing: false
+  monitor_existing: false
+
+settings:
+  asset_directory: /config/assets
+  missing_only_released: false
+  playlist_sync_to_users: all
+  asset_folders: true
+  create_asset_folders: true
+  download_url_assets: true
+  prioritize_assets: true
+  dimensional_asset_rename: true
+  asset_depth: 0
+
+libraries:
+  Films:
+    collection_files:
+      - default: franchise
+        template_variables:
+          radarr_add_missing: true
+          exclude:
+            - "8091" # Alien, ordered by hand in films-collections.yml
+            - "140612" # Fullmetal Alchemist, two separate continuities
+          movie_422837: # Blade Runner
+            - 475946 # Black Out 2022
+            - 473072 # 2036: Nexus Dawn
+            - 475759 # 2048: Nowhere to Run
+      - file: /config/films-collections.yml
+      - default: seasonal
+        template_variables:
+          include: [years, easter, halloween, christmas]
+          schedule_halloween: range(10/10-11/07)
+          schedule_christmas: range(11/27-12/31)
+    metadata_files:
+      - file: /config/films-metadata.yml
+    overlay_files:
+      - default: resolution
+        template_variables:
+          use_edition: false
+    operations:
+      assets_for_all: true
+      plex_bulk_edit_batch_size: 50
+      delete_collections:
+        managed: false
+      mass_metadata_update:
+        genre: tmdb
+        backup:
+          path: /config/backups/Films_Metadata_Backup.yml
+
+  TV Programmes:
+    collection_files:
+      - default: franchise
+        template_variables:
+          sync: true
+          append_addons:
+            "73586": # Yellowstone
+              - 290856 # Marshals
+              - 299167 # Dutton Ranch
+          exclude:
+            - Law & Order
+            - Archie Comics
+            - RuPaul's Drag Race
+            - The Twilight Zone
+            - The Real Housewives
+            - Pretty Little Liars
+            - Power
+            - 9-1-1
+            - Bosch
+            - Inspector Morse
+            - Father Brown (2013)
+            - Death in Paradise (2011)
+      - file: /config/tv-collections.yml
+    metadata_files:
+      - file: /config/tv-metadata.yml
+    overlay_files:
+      - default: resolution
+      - default: resolution
+        template_variables:
+          overlay_level: season
+    operations:
+      assets_for_all: true
+      plex_bulk_edit_batch_size: 50
+      delete_collections:
+        managed: false
+      mass_metadata_update:
+        genre: tmdb
+        backup:
+          path: /config/backups/TV Programmes_Metadata_Backup.yml
+
+playlist_files:
+  - default: playlist
+    template_variables:
+      libraries: Films, TV Programmes
+      use_dcau: false
+      use_dragonball: false
+      use_pokemon: false
+      use_startrek: false
+      use_xmen: false
+  - file: /config/playlists.yml
