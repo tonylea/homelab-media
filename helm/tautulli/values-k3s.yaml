@@ -1,0 +1,7 @@
+tautulli:
+  settings:
+    PMS_URL: http://plex.media.svc.cluster.local:32400
+    PMS_IP: plex.media.svc.cluster.local
+    PMS_IDENTIFIER: 9a898ceb2268adf285f47a871b7f1cf3e759192f
+
+  settingsSecret: tautulli-settings

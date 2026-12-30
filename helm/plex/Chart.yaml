@@ -1,0 +1,9 @@
+apiVersion: v2
+name: plex
+description: Plex Media Server in k3s, alongside the one on the 2025 Mac mini's macOS
+type: application
+version: 1.0.0
+dependencies:
+  - name: plex
+    version: 1.1.0
+    repository: https://tonylea.github.io/helm-chart-plex

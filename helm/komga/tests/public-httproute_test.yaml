@@ -1,0 +1,36 @@
+suite: external HTTPRoute
+templates:
+  - templates/public-httproute.yaml
+release:
+  name: komga
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+tests:
+  - it: names the host after the app
+    asserts:
+      - equal:
+          path: spec.hostnames
+          value:
+            - komga.example.invalid
+  - it: attaches to the external Gateway
+    asserts:
+      - equal:
+          path: spec.parentRefs[0].name
+          value: external-gateway
+      - equal:
+          path: spec.parentRefs[0].namespace
+          value: gateway-namespace
+  - it: sends traffic to the web UI's Service
+    asserts:
+      - equal:
+          path: spec.rules[0].backendRefs[0]
+          value:
+            name: komga
+            port: 25600
+  - it: refuses to render without the app domain
+    set:
+      global.baseDomain: ""
+    asserts:
+      - failedTemplate:
+          errorPattern: global.baseDomain comes from the ApplicationSet

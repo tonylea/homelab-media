@@ -1,0 +1,56 @@
+global:
+  storageClasses:
+    longhorn: ""
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: config
+      export: kingston
+      subPath: config-data/sonarr
+      capacity: 3Gi
+    - name: tv-shows
+      export: media1
+      subPath: Video/tv-shows
+      capacity: 18T
+
+sonarr:
+  timezone: Europe/London
+
+  apiKey:
+    secretKeyRef:
+      name: sonarr-api-key
+
+  postgres:
+    host: sonarr-postgres-rw
+    username:
+      secretKeyRef:
+        name: sonarr-postgres-app
+    password:
+      secretKeyRef:
+        name: sonarr-postgres-app
+
+  resources:
+    requests:
+      cpu: 20m
+      memory: 280Mi
+
+  probes:
+    liveness:
+      timeoutSeconds: 3
+    readiness:
+      timeoutSeconds: 3
+
+  persistence:
+    config:
+      existingClaim: sonarr-config
+    data:
+      - name: tv-shows
+        existingClaim: sonarr-tv-shows
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

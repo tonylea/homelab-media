@@ -1,0 +1,36 @@
+suite: internal HTTPRoute
+templates:
+  - templates/httproute.yaml
+release:
+  name: whisparr
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+tests:
+  - it: names the host after the app
+    asserts:
+      - equal:
+          path: spec.hostnames
+          value:
+            - whisparr.internal.example.invalid
+  - it: attaches to the internal Gateway
+    asserts:
+      - equal:
+          path: spec.parentRefs[0].name
+          value: internal-gateway
+      - equal:
+          path: spec.parentRefs[0].namespace
+          value: gateway-namespace
+  - it: sends traffic to the web UI's Service
+    asserts:
+      - equal:
+          path: spec.rules[0].backendRefs[0]
+          value:
+            name: whisparr
+            port: 6969
+  - it: refuses to render without the app domain
+    set:
+      global.baseDomain: ""
+    asserts:
+      - failedTemplate:
+          errorPattern: global.baseDomain comes from the ApplicationSet

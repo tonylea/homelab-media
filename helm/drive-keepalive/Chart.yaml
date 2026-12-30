@@ -1,0 +1,5 @@
+apiVersion: v2
+name: drive-keepalive
+description: Keeps the Mac mini's hard drives spinning while the k3s Plex is most used, since they stop seconds after each access
+type: application
+version: 1.0.0

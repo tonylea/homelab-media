@@ -1,0 +1,9 @@
+apiVersion: v2
+name: recyclarr
+description: Recyclarr, syncing TRaSH Guides' quality profiles, custom formats and naming to Sonarr and Radarr
+type: application
+version: 1.0.0
+dependencies:
+  - name: recyclarr
+    version: 1.0.0
+    repository: https://tonylea.github.io/helm-chart-recyclarr

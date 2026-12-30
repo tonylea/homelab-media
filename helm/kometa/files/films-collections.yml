@@ -1,0 +1,26 @@
+collections:
+  Alien:
+    tmdb_movie:
+      - 70981 # Prometheus
+      - 126889 # Alien: Covenant
+      - 348 # Alien
+      - 945961 # Alien: Romulus
+      - 679 # Aliens
+      - 8077 # Alien³
+      - 8078 # Alien Resurrection
+    collection_order: alpha
+    sync_mode: sync
+    tmdb_poster: 8091
+    tmdb_summary: 8091
+    radarr_add_missing: true
+
+  "James Bond: Daniel Craig":
+    tmdb_movie:
+      - 36557 # Casino Royale
+      - 10764 # Quantum of Solace
+      - 37724 # Skyfall
+      - 206647 # Spectre
+      - 370172 # No Time to Die
+    collection_order: release
+    sync_mode: sync
+    radarr_add_missing: true

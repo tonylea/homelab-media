@@ -1,0 +1,9 @@
+apiVersion: v2
+name: sonarr
+description: Sonarr, finding TV shows and importing them into the library on Media-1
+type: application
+version: 1.0.0
+dependencies:
+  - name: sonarr
+    version: 3.1.0
+    repository: https://tonylea.github.io/helm-chart-sonarr

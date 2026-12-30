@@ -1,0 +1,93 @@
+global:
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: metadata
+      export: kingston
+      subPath: Plex/Library/Application Support/Plex Media Server/Metadata
+      capacity: 480G
+    - name: media
+      export: kingston
+      subPath: Plex/Library/Application Support/Plex Media Server/Media
+      capacity: 480G
+    - name: cache
+      export: kingston
+      subPath: Plex/Library/Application Support/Plex Media Server/Cache
+      capacity: 480G
+    - name: tv-shows
+      export: media1
+      subPath: Video/tv-shows
+      capacity: 18T
+    - name: movies
+      export: media2
+      subPath: Video/movies
+      capacity: 18T
+    - name: other-videos
+      export: media2
+      subPath: Video/other
+      capacity: 18T
+
+plex:
+  resources:
+    requests:
+      cpu: 300m
+      memory: 320Mi
+
+  logs:
+    enabled: true
+    resources:
+      requests:
+        cpu: 1m
+        memory: 2Mi
+
+  persistence:
+    config:
+      claimName: plex-database
+      size: 10Gi
+
+  media:
+    - name: metadata
+      mountPath: /config/Library/Application Support/Plex Media Server/Metadata
+      readOnly: false
+      volume:
+        persistentVolumeClaim:
+          claimName: plex-metadata
+    - name: media
+      mountPath: /config/Library/Application Support/Plex Media Server/Media
+      readOnly: false
+      volume:
+        persistentVolumeClaim:
+          claimName: plex-media
+    - name: cache
+      mountPath: /config/Library/Application Support/Plex Media Server/Cache
+      readOnly: false
+      volume:
+        persistentVolumeClaim:
+          claimName: plex-cache
+    - name: tv-shows
+      mountPath: /data/tv-shows
+      volume:
+        persistentVolumeClaim:
+          claimName: plex-tv-shows
+    - name: movies
+      mountPath: /data/movies
+      volume:
+        persistentVolumeClaim:
+          claimName: plex-movies
+    - name: other-videos
+      mountPath: /data/other-videos
+      volume:
+        persistentVolumeClaim:
+          claimName: plex-other-videos
+
+  service:
+    type: LoadBalancer
+    externalTrafficPolicy: Local
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

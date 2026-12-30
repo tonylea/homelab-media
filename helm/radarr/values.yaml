@@ -1,0 +1,50 @@
+global:
+  storageClasses:
+    longhorn: ""
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: config
+      export: kingston
+      subPath: config-data/radarr
+      capacity: 7Gi
+    - name: movies
+      export: media2
+      subPath: Video/movies
+      capacity: 18T
+
+radarr:
+  timezone: Europe/London
+
+  apiKey:
+    secretKeyRef:
+      name: radarr-api-key
+
+  postgres:
+    host: radarr-postgres-rw
+    username:
+      secretKeyRef:
+        name: radarr-postgres-app
+    password:
+      secretKeyRef:
+        name: radarr-postgres-app
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 384Mi
+
+  persistence:
+    config:
+      existingClaim: radarr-config
+    data:
+      - name: movies
+        existingClaim: radarr-movies
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

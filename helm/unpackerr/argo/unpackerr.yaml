@@ -1,0 +1,11 @@
+namespace: media
+clusterValues:
+  - value: unpackerr.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: unpackerr.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: unpackerr.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'unpackerr.internal.%s'
+syncOptions:
+  - CreateNamespace=true

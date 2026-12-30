@@ -1,0 +1,63 @@
+global:
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: library
+      export: crucial
+      subPath: Games
+      capacity: 1000G
+
+romm:
+  timezone: Europe/London
+
+  authSecretKey:
+    existingSecret: romm-auth
+
+  database:
+    host: mariadb.mariadb.svc.cluster.local
+    password:
+      existingSecret: romm-database
+
+  envFromSecret: romm-metadata
+
+  env:
+    ROMM_SESSION_SECURE_COOKIE: true
+    ENABLE_SCHEDULED_RESCAN: true
+    HASHEOUS_API_ENABLED: true
+    LAUNCHBOX_API_ENABLED: true
+    ENABLE_SCHEDULED_UPDATE_LAUNCHBOX_METADATA: true
+
+  config:
+    scan:
+      priority:
+        region: [uk, eu, wor, us]
+        language: [en]
+
+  resources:
+    requests:
+      cpu: 30m
+      memory: 1280Mi
+
+  persistence:
+    resources:
+      size: 5Gi
+    assets:
+      size: 2Gi
+    redisData:
+      size: 1Gi
+
+  library:
+    volume:
+      persistentVolumeClaim:
+        claimName: romm-library
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure
+
+createAdmin:
+  image: curlimages/curl:8.23.0

@@ -1,0 +1,9 @@
+apiVersion: v2
+name: lidarr
+description: Lidarr, finding music and importing it into the library on the Crucial
+type: application
+version: 1.0.0
+dependencies:
+  - name: lidarr
+    version: 3.0.1
+    repository: https://tonylea.github.io/helm-chart-lidarr

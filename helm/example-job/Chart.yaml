@@ -1,5 +1,0 @@
-apiVersion: v2
-name: example-job
-description: Example Job, tidying the category's example share every night
-type: application
-version: 1.0.0

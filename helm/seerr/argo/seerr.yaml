@@ -1,0 +1,20 @@
+namespace: media
+clusterValues:
+  - value: seerr-chart.config.persistence.storageClass
+    from: storageClasses.longhorn
+  - value: seerr-chart.route.main.parentRefs[0].name
+    from: gateways.internal.name
+  - value: seerr-chart.route.main.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: seerr-chart.route.main.hostnames[0]
+    from: baseDomain
+    format: 'seerr.internal.%s'
+  - value: seerr-chart.route.public.parentRefs[0].name
+    from: gateways.external.name
+  - value: seerr-chart.route.public.parentRefs[0].namespace
+    from: gateways.external.namespace
+  - value: seerr-chart.route.public.hostnames[0]
+    from: baseDomain
+    format: 'seerr.%s'
+syncOptions:
+  - CreateNamespace=true

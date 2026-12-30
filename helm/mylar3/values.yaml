@@ -1,0 +1,23 @@
+global:
+  nfs:
+    server: ""
+    exports: {}
+
+mylar3:
+  timezone: Europe/London
+
+  createHtmlCache: true
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 192Mi
+
+  persistence:
+    config:
+      size: 5Gi
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

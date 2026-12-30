@@ -1,0 +1,13 @@
+namespace: media
+clusterValues:
+  - value: komga.persistence.storageClassName
+    from: storageClasses.longhorn
+  - value: komga.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: komga.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: komga.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'komga.internal.%s'
+syncOptions:
+  - CreateNamespace=true

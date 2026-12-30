@@ -1,0 +1,24 @@
+namespace: media
+valueFiles:
+  - values-mac-mini.yaml
+clusterValues:
+  - value: tautulli.settings.PMS_URL
+    from: baseDomain
+    format: 'http://plex2.internal.%s:32400'
+  - value: tautulli.settings.PMS_IP
+    from: baseDomain
+    format: 'plex2.internal.%s'
+  - value: tautulli.settings.HTTP_BASE_URL
+    from: baseDomain
+    format: 'https://tautulli2.internal.%s'
+  - value: tautulli.persistence.storageClassName
+    from: storageClasses.longhorn
+  - value: tautulli.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: tautulli.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: tautulli.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'tautulli2.internal.%s'
+syncOptions:
+  - CreateNamespace=true

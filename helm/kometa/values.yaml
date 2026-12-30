@@ -1,0 +1,71 @@
+global:
+  baseDomain: ""
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    assets:
+      export: kingston
+      subPath: config-data/kometa/assets
+      capacity: 10Gi
+    backups:
+      export: kingston
+      subPath: config-data/kometa/backups
+      capacity: 1Gi
+
+plex:
+  url: http://plex:32400
+  internalName: ""
+
+kometa:
+  secretEnv: kometa-env
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 1.5Gi
+
+  persistence:
+    size: 5Gi
+
+  assets:
+    existingClaim: kometa-assets
+
+  backups:
+    existingClaim: kometa-backups
+
+  extraVolumes:
+    - name: posters
+      projected:
+        sources:
+          - configMap: {name: kometa-posters-0}
+          - configMap: {name: kometa-posters-1}
+          - configMap: {name: kometa-posters-2}
+          - configMap: {name: kometa-posters-3}
+          - configMap: {name: kometa-posters-4}
+          - configMap: {name: kometa-posters-5}
+          - configMap: {name: kometa-posters-6}
+          - configMap: {name: kometa-posters-7}
+          - configMap: {name: kometa-posters-8}
+          - configMap: {name: kometa-posters-9}
+          - configMap: {name: kometa-posters-10}
+          - configMap: {name: kometa-posters-11}
+          - configMap: {name: kometa-posters-12}
+          - configMap: {name: kometa-posters-13}
+          - configMap: {name: kometa-posters-14}
+          - configMap: {name: kometa-posters-15}
+
+  extraVolumeMounts:
+    - name: posters
+      mountPath: /posters
+      readOnly: true
+
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: plex
+          topologyKey: kubernetes.io/hostname

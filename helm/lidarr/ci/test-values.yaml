@@ -1,0 +1,8 @@
+global:
+  storageClasses:
+    longhorn: replicated-storage
+  nfs:
+    server: 192.0.2.10
+    exports:
+      crucial: /exports/crucial
+      kingston: /exports/kingston

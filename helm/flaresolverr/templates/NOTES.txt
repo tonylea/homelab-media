@@ -1,0 +1,1 @@
+FlareSolverr has no web UI: Prowlarr reaches it through its Service in {{ .Release.Namespace }}.

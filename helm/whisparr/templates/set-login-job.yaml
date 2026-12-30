@@ -1,0 +1,69 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-set-login
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 900
+  template:
+    spec:
+      restartPolicy: Never
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: {{ .Values.fileOwner.uid }}
+        runAsGroup: {{ .Values.fileOwner.gid }}
+        seccompProfile:
+          type: RuntimeDefault
+      # The API key is only in config.xml, on a ReadWriteOnce volume that attaches to one node at a time.
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  {{- include "whisparr.selectorLabels" . | nindent 18 }}
+      containers:
+        - name: set-login
+          image: {{ .Values.setLogin.image }}
+          command: [python3, /scripts/set-login.py]
+          env:
+            - name: WHISPARR_URL
+              value: http://{{ .Release.Name }}:6969
+            - name: CONFIG_FILE
+              value: /config/config.xml
+            - name: WHISPARR_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-admin-login
+                  key: username
+            - name: WHISPARR_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-admin-login
+                  key: password
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            {{- toYaml .Values.setLogin.resources | nindent 12 }}
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+            - name: config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: scripts
+          configMap:
+            name: {{ .Release.Name }}-set-login
+        - name: config
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-config

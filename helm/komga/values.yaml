@@ -1,0 +1,61 @@
+global:
+  baseDomain: ""
+  gateways:
+    external:
+      name: ""
+      namespace: ""
+
+komga:
+  javaToolOptions: -XX:G1PeriodicGCInterval=300000
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 1280Mi
+
+  persistence:
+    size: 2Gi
+
+  libraries:
+    - name: sabrent
+      mountPath: /comics/sabrent
+      volume:
+        hostPath:
+          path: /mnt/shared/sabrent/comics
+          type: Directory
+    - name: samsung-t5
+      mountPath: /comics/samsung-t5
+      volume:
+        hostPath:
+          path: /mnt/shared/samsung-t5/comics
+          type: Directory
+    - name: samsung-t7
+      mountPath: /comics/samsung-t7
+      volume:
+        hostPath:
+          path: /mnt/shared/samsung-t7/comics
+          type: Directory
+
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: drives
+                operator: In
+                values:
+                  - "true"
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure
+
+  metrics:
+    enabled: true
+    existingSecret: komga-metrics
+    serviceMonitor:
+      enabled: true
+
+claimAdmin:
+  image: curlimages/curl:8.23.0

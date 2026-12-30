@@ -1,0 +1,15 @@
+namespace: media
+clusterValues:
+  - value: tubearchivist.host
+    from: baseDomain
+    format: 'youtube.internal.%s'
+  - value: tubearchivist.persistence.cache.storageClass
+    from: storageClasses.longhorn
+  - value: tubearchivist.redis.persistence.storageClass
+    from: storageClasses.longhorn
+  - value: tubearchivist.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: tubearchivist.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+syncOptions:
+  - CreateNamespace=true

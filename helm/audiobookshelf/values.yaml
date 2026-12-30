@@ -1,0 +1,39 @@
+global:
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: audiobook-library
+      export: kingston
+      subPath: Audio/Audiobooks/library
+      capacity: 480G
+    - name: podcast-library
+      export: kingston
+      subPath: Audio/Podcasts
+      capacity: 480G
+
+audiobookshelf:
+  resources:
+    requests:
+      cpu: 1m
+      memory: 117Mi
+
+  libraries:
+    - name: audiobooks
+      mountPath: /audiobooks
+      readOnly: false
+      volume:
+        persistentVolumeClaim:
+          claimName: audiobookshelf-audiobook-library
+    - name: podcasts
+      mountPath: /podcasts
+      volume:
+        persistentVolumeClaim:
+          claimName: audiobookshelf-podcast-library
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

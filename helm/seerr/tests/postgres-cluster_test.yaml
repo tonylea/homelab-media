@@ -1,0 +1,20 @@
+suite: database
+templates:
+  - templates/postgres-cluster.yaml
+release:
+  name: seerr
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+tests:
+  - it: keeps the database on the replicated StorageClass
+    asserts:
+      - equal:
+          path: spec.storage.storageClass
+          value: replicated-storage
+  - it: refuses to render without the StorageClass
+    set:
+      global.storageClasses.longhorn: ""
+    asserts:
+      - failedTemplate:
+          errorPattern: global.storageClasses.longhorn comes from the ApplicationSet

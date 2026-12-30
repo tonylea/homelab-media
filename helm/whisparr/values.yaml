@@ -1,0 +1,51 @@
+global:
+  baseDomain: ""
+  gateways:
+    internal:
+      name: ""
+      namespace: ""
+  storageClasses:
+    longhorn: ""
+  nfs:
+    server: ""
+    exports: {}
+
+image: ghcr.io/hotio/whisparr:v3-3.6.5-release.1886
+
+timezone: Europe/London
+
+fileOwner:
+  uid: 1000
+  gid: 1000
+  umask: "002"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 384Mi
+
+nfs:
+  volumes:
+    - name: other-videos
+      export: media2
+      subPath: Video/other
+      capacity: 18T
+      mountPath: /data/other
+
+setLogin:
+  image: docker.io/library/python:3.13-alpine
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+
+fixNfoIds:
+  image: docker.io/library/busybox:1.37.0
+  schedule: "*/5 * * * *"
+  activeDeadlineSeconds: 240
+  volume: other-videos
+  scenesDir: /data/other/library/scenes
+  resources:
+    requests:
+      cpu: 5m
+      memory: 8Mi

@@ -1,0 +1,93 @@
+global:
+  storageClasses:
+    longhorn: ""
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: incomplete
+      export: crucial
+      subPath: Downloaders/transmission
+      capacity: 200G
+      accessMode: ReadWriteOnce
+    - name: tv-shows
+      export: media1
+      subPath: Video/tv-shows
+      capacity: 18T
+    - name: movies
+      export: media2
+      subPath: Video/movies
+      capacity: 18T
+    - name: music
+      export: crucial
+      subPath: music
+      capacity: 1000G
+    - name: books
+      export: kingston
+      subPath: Books
+      capacity: 480G
+    - name: audiobooks
+      export: kingston
+      subPath: Audio/Audiobooks
+      capacity: 480G
+
+transmission:
+  timezone: Europe/London
+
+  gluetun:
+    env:
+      VPN_TYPE: wireguard
+      VPN_PORT_FORWARDING: "on"
+      PORT_FORWARD_ONLY: "on"
+    wireguardPrivateKey:
+      secretKeyRef:
+        name: transmission
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+
+  auth:
+    username:
+      secretKeyRef:
+        name: transmission
+    password:
+      secretKeyRef:
+        name: transmission
+
+  downloadDir: /data/tv-shows/downloads
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+
+  persistence:
+    config:
+      existingClaim: transmission-config
+    incomplete:
+      existingClaim: transmission-incomplete
+      chown: false
+    media:
+      - name: tv-shows
+        existingClaim: transmission-tv-shows
+        mountPath: /data/tv-shows
+      - name: movies
+        existingClaim: transmission-movies
+        mountPath: /data/movies
+      - name: music
+        existingClaim: transmission-music
+        mountPath: /data/music
+      - name: books
+        existingClaim: transmission-books
+        mountPath: /data/books
+      - name: audiobooks
+        existingClaim: transmission-audiobooks
+        mountPath: /data/audiobooks
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

@@ -1,0 +1,49 @@
+global:
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: server
+      export: kingston
+      subPath: config-data/tdarr
+      capacity: 2Gi
+    - name: tv-shows
+      export: media1
+      subPath: Video/tv-shows/library
+      capacity: 18T
+    - name: movies
+      export: media2
+      subPath: Video/movies/library
+      capacity: 18T
+
+tdarr:
+  timezone: Europe/London
+
+  apiKey:
+    secretKeyRef:
+      name: tdarr-api-key
+
+  jobReportsPath: /app/server/JobReports
+
+  resources:
+    requests:
+      cpu: 25m
+      memory: 256Mi
+
+  persistence:
+    server:
+      existingClaim: tdarr-server
+    media:
+      - name: tv-shows
+        existingClaim: tdarr-tv-shows
+        mountPath: /media/tv-shows
+      - name: movies
+        existingClaim: tdarr-movies
+        mountPath: /media/movies
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

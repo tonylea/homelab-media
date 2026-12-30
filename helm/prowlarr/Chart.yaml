@@ -1,0 +1,9 @@
+apiVersion: v2
+name: prowlarr
+description: Prowlarr, holding the torrent indexers and NZBHydra2, and syncing them to the *arr apps
+type: application
+version: 1.0.0
+dependencies:
+  - name: prowlarr
+    version: 1.0.1
+    repository: https://tonylea.github.io/helm-chart-prowlarr

@@ -1,0 +1,52 @@
+global:
+  storageClasses:
+    longhorn: ""
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: config
+      export: kingston
+      subPath: config-data/bazarr
+      capacity: 1Gi
+    - name: tv-shows
+      export: media1
+      subPath: Video/tv-shows
+      capacity: 18T
+    - name: movies
+      export: media2
+      subPath: Video/movies
+      capacity: 18T
+
+bazarr:
+  timezone: Europe/London
+
+  postgres:
+    host: bazarr-postgres-rw
+    username:
+      secretKeyRef:
+        name: bazarr-postgres-app
+    password:
+      secretKeyRef:
+        name: bazarr-postgres-app
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+
+  persistence:
+    config:
+      existingClaim: bazarr-config
+    data:
+      - name: tv-shows
+        existingClaim: bazarr-tv-shows
+      - name: movies
+        existingClaim: bazarr-movies
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

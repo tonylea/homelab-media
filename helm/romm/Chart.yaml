@@ -1,0 +1,9 @@
+apiVersion: v2
+name: romm
+description: RomM, serving the game library from the Crucial SSD over NFS, with its database on the shared MariaDB server
+type: application
+version: 1.0.0
+dependencies:
+  - name: romm
+    version: 1.0.1
+    repository: https://tonylea.github.io/helm-chart-romm

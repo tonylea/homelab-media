@@ -1,0 +1,18 @@
+namespace: media
+clusterValues:
+  - value: transmission.gluetun.env.VPN_SERVICE_PROVIDER
+    from: vpn.provider
+  - value: transmission.gluetun.firewallOutboundSubnets
+    from:
+      - cluster.podCidr
+      - cluster.serviceCidr
+    format: '%s,%s'
+  - value: transmission.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: transmission.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: transmission.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'transmission.internal.%s'
+syncOptions:
+  - CreateNamespace=true

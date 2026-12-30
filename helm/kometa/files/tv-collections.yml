@@ -1,0 +1,80 @@
+templates:
+  franchise:
+    collection_order: release
+    minimum_items: 2
+    sync_mode: sync
+
+collections:
+  Avatar:
+    template: {name: franchise}
+    tmdb_show:
+      - 246    # The Last Airbender
+      - 33880  # The Legend of Korra
+      - 284833 # Seven Havens
+    file_poster: /posters/avatar-collection.jpg
+
+  Blade Runner:
+    template: {name: franchise}
+    tmdb_show:
+      - 84553  # Black Lotus
+      - 171802 # Blade Runner 2099
+    file_poster: /posters/blade-runner-collection.jpg
+
+  Buffyverse:
+    template: {name: franchise}
+    tmdb_show:
+      - 95   # Buffy the Vampire Slayer
+      - 2426 # Angel
+    file_poster: /posters/buffyverse-collection.jpg
+
+  Dexter:
+    template: {name: franchise}
+    tmdb_show:
+      - 1405   # Dexter
+      - 131927 # New Blood
+      - 219937 # Original Sin
+      - 259909 # Resurrection
+    file_poster: /posters/dexter-collection.jpg
+
+  Heroes:
+    template: {name: franchise}
+    tmdb_show:
+      - 1639  # Heroes
+      - 60858 # Reborn
+    file_poster: /posters/heroes-collection.jpg
+
+  Life on Mars:
+    template: {name: franchise}
+    tmdb_show:
+      - 2973 # Life on Mars
+      - 1180 # Ashes to Ashes
+    file_poster: /posters/life-on-mars-collection.jpg
+
+  S.W.A.T.:
+    template: {name: franchise}
+    tmdb_show:
+      - 71790  # S.W.A.T.
+      - 292742 # Exiles
+    file_poster: /posters/swat-collection.jpg
+
+  The Blacklist:
+    template: {name: franchise}
+    tmdb_show:
+      - 46952 # The Blacklist
+      - 68018 # Redemption
+    file_poster: /posters/the-blacklist-collection.jpg
+
+  The Boys:
+    template: {name: franchise}
+    tmdb_show:
+      - 76479  # The Boys
+      - 152483 # Diabolical
+      - 205715 # Gen V
+    file_poster: /posters/the-boys-collection.jpg
+
+  The Terminal List:
+    template: {name: franchise}
+    tmdb_show:
+      - 120911 # The Terminal List
+      - 219760 # Dark Wolf
+    file_poster: /posters/the-terminal-list-collection.jpg

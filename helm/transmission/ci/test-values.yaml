@@ -1,0 +1,14 @@
+global:
+  storageClasses:
+    longhorn: replicated-storage
+  nfs:
+    server: 192.0.2.10
+    exports:
+      crucial: /exports/crucial
+      kingston: /exports/kingston
+      media1: /exports/media1
+      media2: /exports/media2
+
+transmission:
+  gluetun:
+    firewallOutboundSubnets: 192.0.2.0/24

@@ -1,0 +1,31 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: prowlarr-postgres
+  namespace: {{ .Release.Namespace }}
+spec:
+  instances: 1
+  enablePDB: false
+  enableSuperuserAccess: true
+  bootstrap:
+    initdb:
+      database: prowlarr-main
+      owner: prowlarr
+  storage:
+    size: 2Gi
+    storageClass: {{ required "global.storageClasses.longhorn comes from the ApplicationSet" .Values.global.storageClasses.longhorn }}
+  resources:
+    requests:
+      cpu: 29m
+      memory: 110Mi
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: prowlarr-log
+  namespace: {{ .Release.Namespace }}
+spec:
+  name: prowlarr-log
+  owner: prowlarr
+  cluster:
+    name: prowlarr-postgres

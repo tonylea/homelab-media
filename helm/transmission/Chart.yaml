@@ -1,0 +1,9 @@
+apiVersion: v2
+name: transmission
+description: Transmission, downloading torrents for the *arr apps, with all its traffic through a VPN tunnel
+type: application
+version: 1.0.0
+dependencies:
+  - name: transmission
+    version: 1.1.0
+    repository: https://tonylea.github.io/helm-chart-transmission

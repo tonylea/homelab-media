@@ -1,0 +1,46 @@
+global:
+  storageClasses:
+    longhorn: ""
+
+seerr-chart:
+  fullnameOverride: seerr
+
+  serviceAccount:
+    automount: false
+
+  extraEnv:
+    - name: DB_TYPE
+      value: postgres
+    - name: DB_HOST
+      value: seerr-postgres-rw
+    - name: DB_NAME
+      value: seerr
+    - name: DB_USER
+      valueFrom:
+        secretKeyRef:
+          name: seerr-postgres-app
+          key: username
+    - name: DB_PASS
+      valueFrom:
+        secretKeyRef:
+          name: seerr-postgres-app
+          key: password
+
+  config:
+    persistence:
+      size: 1Gi
+
+  resources:
+    requests:
+      cpu: 1m
+      memory: 232Mi
+
+  route:
+    main:
+      enabled: true
+      parentRefs:
+        - sectionName: websecure
+    public:
+      enabled: true
+      parentRefs:
+        - sectionName: web

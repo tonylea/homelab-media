@@ -1,0 +1,30 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: sonarr-postgres
+  namespace: {{ .Release.Namespace }}
+spec:
+  instances: 1
+  enablePDB: false
+  bootstrap:
+    initdb:
+      database: sonarr-main
+      owner: sonarr
+  storage:
+    size: 2Gi
+    storageClass: {{ required "global.storageClasses.longhorn comes from the ApplicationSet" .Values.global.storageClasses.longhorn }}
+  resources:
+    requests:
+      cpu: 35m
+      memory: 180Mi
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: sonarr-log
+  namespace: {{ .Release.Namespace }}
+spec:
+  name: sonarr-log
+  owner: sonarr
+  cluster:
+    name: sonarr-postgres

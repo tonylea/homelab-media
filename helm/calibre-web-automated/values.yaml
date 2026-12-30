@@ -1,0 +1,48 @@
+global:
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: books
+      export: kingston
+      subPath: Books
+      capacity: 480G
+    - name: config-data
+      export: kingston
+      subPath: config-data
+      capacity: 480G
+
+calibre-web-automated:
+  timezone: Europe/London
+
+  settings:
+    koreader_sync_enabled: true
+    auto_metadata_fetch_enabled: true
+    cwa_update_notifications: false
+    contribute_translations_notifications: false
+
+  adminPassword:
+    existingSecret: calibre-web-automated-admin-password
+
+  persistence:
+    config:
+      size: 1Gi
+    library:
+      size: 1Gi
+    ingest:
+      size: 1Gi
+    books:
+      existingClaim: calibre-web-automated-books
+    processedBooks:
+      existingClaim: calibre-web-automated-config-data
+      subPath: calibre-web-automated/processed-books
+
+  restart:
+    schedule: "0 3 * * *"
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

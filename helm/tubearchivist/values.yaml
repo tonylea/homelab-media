@@ -1,0 +1,55 @@
+global:
+  nfs:
+    server: ""
+    exports: {}
+
+nfs:
+  volumes:
+    - name: library
+      export: media2
+      subPath: Video/youtube/library
+      capacity: 18T
+    - name: downloads
+      export: media2
+      subPath: Video/youtube/downloads
+      capacity: 18T
+
+tubearchivist:
+  timezone: Europe/London
+  existingSecret: tubearchivist
+
+  elasticsearch:
+    url: http://elasticsearch-es-http.elasticsearch.svc:9200
+    snapshotDir: /usr/share/elasticsearch/data/snapshot
+
+  media:
+    existingClaim: tubearchivist-library
+
+  resources:
+    requests:
+      cpu: 20m
+      memory: 947Mi
+
+  persistence:
+    download:
+      existingClaim: tubearchivist-downloads
+
+  redis:
+    resources:
+      requests:
+        cpu: 5m
+        memory: 17Mi
+    exporter:
+      resources:
+        requests:
+          cpu: 1m
+          memory: 12Mi
+    serviceMonitor:
+      enabled: true
+    dashboard:
+      enabled: true
+
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - sectionName: websecure

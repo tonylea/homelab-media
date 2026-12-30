@@ -1,0 +1,24 @@
+namespace: media
+valueFiles:
+  - values-mac-mini.yaml
+fileParameters:
+  - name: kometa.config
+    path: files/config.yml
+  - name: kometa.files.buffyverse\.txt
+    path: files/buffyverse.txt
+  - name: kometa.files.films-collections\.yml
+    path: files/films-collections.yml
+  - name: kometa.files.films-metadata\.yml
+    path: files/films-metadata.yml
+  - name: kometa.files.one-chicago\.txt
+    path: files/one-chicago.txt
+  - name: kometa.files.playlists\.yml
+    path: files/playlists.yml
+  - name: kometa.files.star-trek\.txt
+    path: files/star-trek.txt
+  - name: kometa.files.tv-collections\.yml
+    path: files/tv-collections.yml
+  - name: kometa.files.tv-metadata\.yml
+    path: files/tv-metadata.yml
+syncOptions:
+  - CreateNamespace=true

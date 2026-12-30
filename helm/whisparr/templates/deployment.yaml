@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "whisparr.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "whisparr.selectorLabels" . | nindent 8 }}
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      # No runAsUser: the image starts as root to chown /config, then drops to PUID and PGID.
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: whisparr
+          image: {{ .Values.image }}
+          env:
+            - name: PUID
+              value: {{ .Values.fileOwner.uid | quote }}
+            - name: PGID
+              value: {{ .Values.fileOwner.gid | quote }}
+            - name: UMASK
+              value: {{ .Values.fileOwner.umask | quote }}
+            - name: TZ
+              value: {{ .Values.timezone }}
+            - name: WHISPARR__AUTH__METHOD
+              value: Forms
+            # Every request through the Gateway comes from a private address,
+            # so DisabledForLocalAddresses would turn the login off for everyone.
+            - name: WHISPARR__AUTH__REQUIRED
+              value: Enabled
+            - name: WHISPARR__POSTGRES__HOST
+              value: {{ .Release.Name }}-postgres-rw
+            - name: WHISPARR__POSTGRES__PORT
+              value: "5432"
+            - name: WHISPARR__POSTGRES__MAINDB
+              value: whisparr-main
+            - name: WHISPARR__POSTGRES__LOGDB
+              value: whisparr-log
+            - name: WHISPARR__POSTGRES__USER
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-postgres-app
+                  key: username
+            - name: WHISPARR__POSTGRES__PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-postgres-app
+                  key: password
+          ports:
+            - name: http
+              containerPort: 6969
+          startupProbe:
+            httpGet:
+              path: /ping
+              port: http
+            periodSeconds: 10
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: http
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: http
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            {{- range .Values.nfs.volumes }}
+            - name: {{ .name }}
+              mountPath: {{ .mountPath }}
+            {{- end }}
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-config
+        {{- range .Values.nfs.volumes }}
+        - name: {{ .name }}
+          persistentVolumeClaim:
+            claimName: {{ $.Release.Name }}-{{ .name }}
+        {{- end }}

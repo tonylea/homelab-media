@@ -1,0 +1,9 @@
+apiVersion: v2
+name: sabnzbd
+description: SABnzbd, downloading and unpacking Usenet jobs for the *arr apps
+type: application
+version: 1.0.0
+dependencies:
+  - name: sabnzbd
+    version: 1.1.0
+    repository: https://tonylea.github.io/helm-chart-sabnzbd

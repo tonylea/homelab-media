@@ -1,0 +1,11 @@
+namespace: media
+clusterValues:
+  - value: lidarr.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: lidarr.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: lidarr.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'lidarr.internal.%s'
+syncOptions:
+  - CreateNamespace=true

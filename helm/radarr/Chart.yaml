@@ -1,0 +1,9 @@
+apiVersion: v2
+name: radarr
+description: Radarr, finding movies and importing them into the library on Media-2
+type: application
+version: 1.0.0
+dependencies:
+  - name: radarr
+    version: 3.0.1
+    repository: https://tonylea.github.io/helm-chart-radarr
