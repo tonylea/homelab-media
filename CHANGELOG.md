@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.2.0](https://github.com/tonylea/homelab-media/compare/v1.1.0...v1.2.0) (2026-12-30)
+
+### Features
+
+* **terraform:** run all of the category's Terraform as one workspace ([2bad068](https://github.com/tonylea/homelab-media/commit/2bad0680fd8ab85c640340676cbd9d86db26c7d6))
+
+### Documentation
+
+* remove the Terraform page, which the code now shows ([9e9ee1c](https://github.com/tonylea/homelab-media/commit/9e9ee1c1916238489979ac7109c31790abe9678a))
+
 ## [1.1.0](https://github.com/tonylea/homelab-media/compare/v1.0.0...v1.1.0) (2026-12-30)
 
 ### Features
