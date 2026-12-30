@@ -9,7 +9,7 @@ data "unifi_network" "k3s" {
 module "plex" {
   source = "./modules/plex"
 
-  internal_zone         = "internal.${local.cluster_values["base-domain"]}"
+  internal_zone         = local.internal_zone
   load_balancer_address = local.cluster_values["load-balancer-ips-plex"]
   mac_mini_address      = local.cluster_values["hosts-mac-mini"]
   mac_mini_name         = local.cluster_values["hosts-mac-mini-name"]

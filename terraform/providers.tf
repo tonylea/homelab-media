@@ -12,7 +12,6 @@ ephemeral "onepassword_item" "unifi_terraform_key" {
 }
 
 provider "unifi" {
-  api_url        = "https://${local.cluster_values["unifi-gateway"]}"
-  api_key        = ephemeral.onepassword_item.unifi_terraform_key.credential
-  allow_insecure = true
+  api_url = "https://unifi.${local.internal_zone}"
+  api_key = ephemeral.onepassword_item.unifi_terraform_key.credential
 }
