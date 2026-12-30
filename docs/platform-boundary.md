@@ -9,7 +9,7 @@
 | Secrets | External Secrets, 1Password Connect and the `onepassword` ClusterSecretStore, which give access to secrets kept in 1Password | Each app's ExternalSecrets, reading its secrets from 1Password through the `onepassword` store |
 | GitOps | Argo CD, this category's ApplicationSet, Argo's access to this repo | Each app's Argo settings file |
 | Databases | The CloudNativePG, MariaDB and ECK operators, the shared MariaDB server, Elasticsearch | An app's own CloudNativePG cluster, for an app that uses Postgres |
-| Runners | Semaphore, the HCP Terraform agent | The playbooks and Terraform they run |
+| Runners | Semaphore, Terrakube | The playbooks and Terraform they run |
 | Observability | Prometheus, Loki, Tempo, Grafana, Alloy, Vector | The apps' ServiceMonitors and PodMonitors, exporters and sidecars, PrometheusRules and dashboards |
 
 Account-wide Terraform lives in `homelab-platform` too, such as `terraform/github`, which creates repos.
