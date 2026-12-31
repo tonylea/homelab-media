@@ -1,0 +1,66 @@
+suite: NFS volumes
+templates:
+  - templates/nfs-volumes.yaml
+release:
+  name: komga
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+tests:
+  - it: mounts the sabrent volume from the comics folder in its export
+    documentIndex: 0
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: nfs.internal.example.invalid
+            path: /exports/sabrent/comics
+  - it: binds the sabrent claim to its own volume
+    documentIndex: 1
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: komga-nfs-sabrent
+  - it: mounts the samsung-t5 volume from the comics folder in its export
+    documentIndex: 2
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: nfs.internal.example.invalid
+            path: /exports/samsung-t5/comics
+  - it: binds the samsung-t5 claim to its own volume
+    documentIndex: 3
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: komga-nfs-samsung-t5
+  - it: mounts the samsung-t7 volume from the comics folder in its export
+    documentIndex: 4
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: nfs.internal.example.invalid
+            path: /exports/samsung-t7/comics
+  - it: binds the samsung-t7 claim to its own volume
+    documentIndex: 5
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: komga-nfs-samsung-t7
+  - it: refuses to render a volume whose export isn't known
+    set:
+      nfs.volumes:
+        - name: library
+          export: unknown-share
+          capacity: 1Gi
+    asserts:
+      - failedTemplate:
+          errorPattern: global.nfs.exports.unknown-share comes from the ApplicationSet
+  - it: refuses to render without the domain the NFS server's name is under
+    set:
+      global.baseDomain: ""
+    asserts:
+      - failedTemplate:
+          errorPattern: global.baseDomain comes from the ApplicationSet

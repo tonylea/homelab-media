@@ -4,6 +4,23 @@ global:
     external:
       name: ""
       namespace: ""
+  nfs:
+    exports: {}
+
+nfs:
+  volumes:
+    - name: sabrent
+      export: sabrent
+      subPath: comics
+      capacity: 2T
+    - name: samsung-t5
+      export: samsung-t5
+      subPath: comics
+      capacity: 1T
+    - name: samsung-t7
+      export: samsung-t7
+      subPath: comics
+      capacity: 1T
 
 komga:
   javaToolOptions: -XX:G1PeriodicGCInterval=300000
@@ -20,31 +37,18 @@ komga:
     - name: sabrent
       mountPath: /comics/sabrent
       volume:
-        hostPath:
-          path: /mnt/shared/sabrent/comics
-          type: Directory
+        persistentVolumeClaim:
+          claimName: komga-nfs-sabrent
     - name: samsung-t5
       mountPath: /comics/samsung-t5
       volume:
-        hostPath:
-          path: /mnt/shared/samsung-t5/comics
-          type: Directory
+        persistentVolumeClaim:
+          claimName: komga-nfs-samsung-t5
     - name: samsung-t7
       mountPath: /comics/samsung-t7
       volume:
-        hostPath:
-          path: /mnt/shared/samsung-t7/comics
-          type: Directory
-
-  affinity:
-    nodeAffinity:
-      requiredDuringSchedulingIgnoredDuringExecution:
-        nodeSelectorTerms:
-          - matchExpressions:
-              - key: drives
-                operator: In
-                values:
-                  - "true"
+        persistentVolumeClaim:
+          claimName: komga-nfs-samsung-t7
 
   httpRoute:
     enabled: true
