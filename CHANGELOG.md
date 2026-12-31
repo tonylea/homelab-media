@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.0](https://github.com/tonylea/homelab-media/compare/v1.3.0...v1.4.0) (2026-12-31)
+
+### Features
+
+* **drive-keepalive:** reach the NFS server by name ([163cd4a](https://github.com/tonylea/homelab-media/commit/163cd4af00ea62d33434818fb0a5213ca26b5c92))
+
 ## [1.3.0](https://github.com/tonylea/homelab-media/compare/v1.2.0...v1.3.0) (2026-12-31)
 
 ### Features
