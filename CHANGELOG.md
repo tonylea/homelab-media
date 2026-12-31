@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.5.0](https://github.com/tonylea/homelab-media/compare/v1.4.0...v1.5.0) (2026-12-31)
+
+### Features
+
+* reach the NFS server by name ([9c0cdac](https://github.com/tonylea/homelab-media/commit/9c0cdac6312689c05a520010f51adb4ed6f46257))
+
+### Documentation
+
+* say how a chart reaches the NFS server ([49e049a](https://github.com/tonylea/homelab-media/commit/49e049aeee8914ce9e009d00dc52909b1711de52))
+
 ## [1.4.0](https://github.com/tonylea/homelab-media/compare/v1.3.0...v1.4.0) (2026-12-31)
 
 ### Features
