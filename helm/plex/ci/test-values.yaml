@@ -1,6 +1,6 @@
 global:
+  baseDomain: example.invalid
   nfs:
-    server: 192.0.2.10
     exports:
       kingston: /exports/kingston
       media1: /exports/media1

@@ -1,8 +1,8 @@
 global:
+  baseDomain: ""
   storageClasses:
     longhorn: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -39,10 +39,10 @@ lidarr:
 
   persistence:
     config:
-      existingClaim: lidarr-config
+      existingClaim: lidarr-nfs-config
     data:
       - name: music
-        existingClaim: lidarr-music
+        existingClaim: lidarr-nfs-music
 
   httpRoute:
     enabled: true

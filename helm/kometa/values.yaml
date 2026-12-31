@@ -1,7 +1,6 @@
 global:
   baseDomain: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -31,10 +30,10 @@ kometa:
     size: 5Gi
 
   assets:
-    existingClaim: kometa-assets
+    existingClaim: kometa-nfs-assets
 
   backups:
-    existingClaim: kometa-backups
+    existingClaim: kometa-nfs-backups
 
   extraVolumes:
     - name: posters

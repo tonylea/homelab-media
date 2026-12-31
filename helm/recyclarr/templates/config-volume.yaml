@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: {{ .Release.Name }}-config
+  name: {{ .Release.Name }}-nfs-config
 spec:
   capacity:
     storage: {{ .Values.nfs.capacity }}
@@ -14,20 +14,20 @@ spec:
     - nolock
   claimRef:
     namespace: {{ .Release.Namespace }}
-    name: {{ .Release.Name }}-config
+    name: {{ .Release.Name }}-nfs-config
   nfs:
-    server: {{ required "global.nfs.server comes from the ApplicationSet" .Values.global.nfs.server }}
+    server: {{ printf "nfs.internal.%s" (required "global.baseDomain comes from the ApplicationSet" .Values.global.baseDomain) }}
     path: {{ list $export .Values.nfs.subPath | compact | join "/" | quote }}
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-config
+  name: {{ .Release.Name }}-nfs-config
   namespace: {{ .Release.Namespace }}
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: ""
-  volumeName: {{ .Release.Name }}-config
+  volumeName: {{ .Release.Name }}-nfs-config
   resources:
     requests:
       storage: {{ .Values.nfs.capacity }}

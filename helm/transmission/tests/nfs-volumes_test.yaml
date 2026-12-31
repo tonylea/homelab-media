@@ -13,84 +13,84 @@ tests:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/crucial/Downloaders/transmission
   - it: binds the incomplete claim to its own volume
     documentIndex: 1
     asserts:
       - equal:
           path: spec.volumeName
-          value: transmission-incomplete
+          value: transmission-nfs-incomplete
   - it: mounts the tv-shows volume from its folder in the media1 export
     documentIndex: 2
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/media1/Video/tv-shows
   - it: binds the tv-shows claim to its own volume
     documentIndex: 3
     asserts:
       - equal:
           path: spec.volumeName
-          value: transmission-tv-shows
+          value: transmission-nfs-tv-shows
   - it: mounts the movies volume from its folder in the media2 export
     documentIndex: 4
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/media2/Video/movies
   - it: binds the movies claim to its own volume
     documentIndex: 5
     asserts:
       - equal:
           path: spec.volumeName
-          value: transmission-movies
+          value: transmission-nfs-movies
   - it: mounts the music volume from its folder in the crucial export
     documentIndex: 6
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/crucial/music
   - it: binds the music claim to its own volume
     documentIndex: 7
     asserts:
       - equal:
           path: spec.volumeName
-          value: transmission-music
+          value: transmission-nfs-music
   - it: mounts the books volume from its folder in the kingston export
     documentIndex: 8
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/kingston/Books
   - it: binds the books claim to its own volume
     documentIndex: 9
     asserts:
       - equal:
           path: spec.volumeName
-          value: transmission-books
+          value: transmission-nfs-books
   - it: mounts the audiobooks volume from its folder in the kingston export
     documentIndex: 10
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/kingston/Audio/Audiobooks
   - it: binds the audiobooks claim to its own volume
     documentIndex: 11
     asserts:
       - equal:
           path: spec.volumeName
-          value: transmission-audiobooks
+          value: transmission-nfs-audiobooks
   - it: refuses to render a volume whose export isn't known
     set:
       nfs.volumes:
@@ -100,9 +100,9 @@ tests:
     asserts:
       - failedTemplate:
           errorPattern: global.nfs.exports.unknown-share comes from the ApplicationSet
-  - it: refuses to render without the NFS server
+  - it: refuses to render without the domain the NFS server's name is under
     set:
-      global.nfs.server: ""
+      global.baseDomain: ""
     asserts:
       - failedTemplate:
-          errorPattern: global.nfs.server comes from the ApplicationSet
+          errorPattern: global.baseDomain comes from the ApplicationSet

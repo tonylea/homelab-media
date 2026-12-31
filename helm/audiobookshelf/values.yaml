@@ -1,6 +1,6 @@
 global:
+  baseDomain: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -26,12 +26,12 @@ audiobookshelf:
       readOnly: false
       volume:
         persistentVolumeClaim:
-          claimName: audiobookshelf-audiobook-library
+          claimName: audiobookshelf-nfs-audiobook-library
     - name: podcasts
       mountPath: /podcasts
       volume:
         persistentVolumeClaim:
-          claimName: audiobookshelf-podcast-library
+          claimName: audiobookshelf-nfs-podcast-library
 
   httpRoute:
     enabled: true

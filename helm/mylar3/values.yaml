@@ -1,6 +1,6 @@
 global:
+  baseDomain: ""
   nfs:
-    server: ""
     exports: {}
 
 mylar3:

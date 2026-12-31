@@ -1,8 +1,8 @@
 global:
+  baseDomain: ""
   storageClasses:
     longhorn: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -39,10 +39,10 @@ radarr:
 
   persistence:
     config:
-      existingClaim: radarr-config
+      existingClaim: radarr-nfs-config
     data:
       - name: movies
-        existingClaim: radarr-movies
+        existingClaim: radarr-nfs-movies
 
   httpRoute:
     enabled: true

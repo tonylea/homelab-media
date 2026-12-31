@@ -1,6 +1,6 @@
 global:
+  baseDomain: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -34,9 +34,9 @@ calibre-web-automated:
     ingest:
       size: 1Gi
     books:
-      existingClaim: calibre-web-automated-books
+      existingClaim: calibre-web-automated-nfs-books
     processedBooks:
-      existingClaim: calibre-web-automated-config-data
+      existingClaim: calibre-web-automated-nfs-config-data
       subPath: calibre-web-automated/processed-books
 
   restart:

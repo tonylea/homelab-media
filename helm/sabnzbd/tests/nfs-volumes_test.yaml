@@ -13,140 +13,140 @@ tests:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/crucial/Downloaders/sabnzbd/incomplete
   - it: binds the incomplete-downloads claim to its own volume
     documentIndex: 1
     asserts:
       - equal:
           path: spec.volumeName
-          value: sabnzbd-incomplete-downloads
+          value: sabnzbd-nfs-incomplete-downloads
   - it: mounts the complete volume from its folder in the crucial export
     documentIndex: 2
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/crucial/Downloaders/sabnzbd/complete
   - it: binds the complete claim to its own volume
     documentIndex: 3
     asserts:
       - equal:
           path: spec.volumeName
-          value: sabnzbd-complete
+          value: sabnzbd-nfs-complete
   - it: mounts the tv-shows volume from its folder in the media1 export
     documentIndex: 4
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/media1/Video/tv-shows
   - it: binds the tv-shows claim to its own volume
     documentIndex: 5
     asserts:
       - equal:
           path: spec.volumeName
-          value: sabnzbd-tv-shows
+          value: sabnzbd-nfs-tv-shows
   - it: mounts the movies volume from its folder in the media2 export
     documentIndex: 6
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/media2/Video/movies
   - it: binds the movies claim to its own volume
     documentIndex: 7
     asserts:
       - equal:
           path: spec.volumeName
-          value: sabnzbd-movies
+          value: sabnzbd-nfs-movies
   - it: mounts the other-videos volume from its folder in the media2 export
     documentIndex: 8
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/media2/Video/other
   - it: binds the other-videos claim to its own volume
     documentIndex: 9
     asserts:
       - equal:
           path: spec.volumeName
-          value: sabnzbd-other-videos
+          value: sabnzbd-nfs-other-videos
   - it: mounts the music volume from its folder in the crucial export
     documentIndex: 10
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/crucial/music
   - it: binds the music claim to its own volume
     documentIndex: 11
     asserts:
       - equal:
           path: spec.volumeName
-          value: sabnzbd-music
+          value: sabnzbd-nfs-music
   - it: mounts the books volume from its folder in the kingston export
     documentIndex: 12
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/kingston/Books
   - it: binds the books claim to its own volume
     documentIndex: 13
     asserts:
       - equal:
           path: spec.volumeName
-          value: sabnzbd-books
+          value: sabnzbd-nfs-books
   - it: mounts the comics-mylar1 volume from its folder in the sabrent export
     documentIndex: 14
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/sabrent/comics
   - it: binds the comics-mylar1 claim to its own volume
     documentIndex: 15
     asserts:
       - equal:
           path: spec.volumeName
-          value: sabnzbd-comics-mylar1
+          value: sabnzbd-nfs-comics-mylar1
   - it: mounts the comics-mylar2 volume from its folder in the samsung-t5 export
     documentIndex: 16
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/samsung-t5/comics
   - it: binds the comics-mylar2 claim to its own volume
     documentIndex: 17
     asserts:
       - equal:
           path: spec.volumeName
-          value: sabnzbd-comics-mylar2
+          value: sabnzbd-nfs-comics-mylar2
   - it: mounts the comics-mylar3 volume from its folder in the samsung-t7 export
     documentIndex: 18
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/samsung-t7/comics
   - it: binds the comics-mylar3 claim to its own volume
     documentIndex: 19
     asserts:
       - equal:
           path: spec.volumeName
-          value: sabnzbd-comics-mylar3
+          value: sabnzbd-nfs-comics-mylar3
   - it: refuses to render a volume whose export isn't known
     set:
       nfs.volumes:
@@ -156,9 +156,9 @@ tests:
     asserts:
       - failedTemplate:
           errorPattern: global.nfs.exports.unknown-share comes from the ApplicationSet
-  - it: refuses to render without the NFS server
+  - it: refuses to render without the domain the NFS server's name is under
     set:
-      global.nfs.server: ""
+      global.baseDomain: ""
     asserts:
       - failedTemplate:
-          errorPattern: global.nfs.server comes from the ApplicationSet
+          errorPattern: global.baseDomain comes from the ApplicationSet

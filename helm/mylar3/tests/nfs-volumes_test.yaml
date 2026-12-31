@@ -14,28 +14,28 @@ tests:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/sabrent/comics
   - it: binds the comics claim to its own volume
     documentIndex: 1
     asserts:
       - equal:
           path: spec.volumeName
-          value: mylar1-comics
+          value: mylar1-nfs-comics
   - it: mounts the cache volume from its folder in the sabrent export
     documentIndex: 2
     asserts:
       - equal:
           path: spec.nfs
           value:
-            server: 192.0.2.10
+            server: nfs.internal.example.invalid
             path: /exports/sabrent/comics/cache
   - it: binds the cache claim to its own volume
     documentIndex: 3
     asserts:
       - equal:
           path: spec.volumeName
-          value: mylar1-cache
+          value: mylar1-nfs-cache
   - it: refuses to render a volume whose export isn't known
     set:
       nfs.volumes:
@@ -45,9 +45,9 @@ tests:
     asserts:
       - failedTemplate:
           errorPattern: global.nfs.exports.unknown-share comes from the ApplicationSet
-  - it: refuses to render without the NFS server
+  - it: refuses to render without the domain the NFS server's name is under
     set:
-      global.nfs.server: ""
+      global.baseDomain: ""
     asserts:
       - failedTemplate:
-          errorPattern: global.nfs.server comes from the ApplicationSet
+          errorPattern: global.baseDomain comes from the ApplicationSet

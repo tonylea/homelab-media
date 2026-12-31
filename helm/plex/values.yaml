@@ -1,6 +1,6 @@
 global:
+  baseDomain: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -54,34 +54,34 @@ plex:
       readOnly: false
       volume:
         persistentVolumeClaim:
-          claimName: plex-metadata
+          claimName: plex-nfs-metadata
     - name: media
       mountPath: /config/Library/Application Support/Plex Media Server/Media
       readOnly: false
       volume:
         persistentVolumeClaim:
-          claimName: plex-media
+          claimName: plex-nfs-media
     - name: cache
       mountPath: /config/Library/Application Support/Plex Media Server/Cache
       readOnly: false
       volume:
         persistentVolumeClaim:
-          claimName: plex-cache
+          claimName: plex-nfs-cache
     - name: tv-shows
       mountPath: /data/tv-shows
       volume:
         persistentVolumeClaim:
-          claimName: plex-tv-shows
+          claimName: plex-nfs-tv-shows
     - name: movies
       mountPath: /data/movies
       volume:
         persistentVolumeClaim:
-          claimName: plex-movies
+          claimName: plex-nfs-movies
     - name: other-videos
       mountPath: /data/other-videos
       volume:
         persistentVolumeClaim:
-          claimName: plex-other-videos
+          claimName: plex-nfs-other-videos
 
   service:
     type: LoadBalancer

@@ -1,8 +1,8 @@
 global:
+  baseDomain: ""
   storageClasses:
     longhorn: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -68,23 +68,23 @@ transmission:
     config:
       existingClaim: transmission-config
     incomplete:
-      existingClaim: transmission-incomplete
+      existingClaim: transmission-nfs-incomplete
       chown: false
     media:
       - name: tv-shows
-        existingClaim: transmission-tv-shows
+        existingClaim: transmission-nfs-tv-shows
         mountPath: /data/tv-shows
       - name: movies
-        existingClaim: transmission-movies
+        existingClaim: transmission-nfs-movies
         mountPath: /data/movies
       - name: music
-        existingClaim: transmission-music
+        existingClaim: transmission-nfs-music
         mountPath: /data/music
       - name: books
-        existingClaim: transmission-books
+        existingClaim: transmission-nfs-books
         mountPath: /data/books
       - name: audiobooks
-        existingClaim: transmission-audiobooks
+        existingClaim: transmission-nfs-audiobooks
         mountPath: /data/audiobooks
 
   httpRoute:

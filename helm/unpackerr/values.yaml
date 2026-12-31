@@ -1,6 +1,6 @@
 global:
+  baseDomain: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -64,19 +64,19 @@ unpackerr:
 
   media:
     - name: tv-shows
-      existingClaim: unpackerr-tv-shows
+      existingClaim: unpackerr-nfs-tv-shows
       mountPath: /data/tv-shows
     - name: movies
-      existingClaim: unpackerr-movies
+      existingClaim: unpackerr-nfs-movies
       mountPath: /data/movies
     - name: music
-      existingClaim: unpackerr-music
+      existingClaim: unpackerr-nfs-music
       mountPath: /data/music
     - name: books
-      existingClaim: unpackerr-books
+      existingClaim: unpackerr-nfs-books
       mountPath: /data/books
     - name: audiobooks
-      existingClaim: unpackerr-audiobooks
+      existingClaim: unpackerr-nfs-audiobooks
       mountPath: /data/audiobooks
 
   resources:

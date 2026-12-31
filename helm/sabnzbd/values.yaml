@@ -1,8 +1,8 @@
 global:
+  baseDomain: ""
   storageClasses:
     longhorn: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -110,35 +110,35 @@ sabnzbd:
     config:
       existingClaim: sabnzbd-config
     incomplete:
-      existingClaim: sabnzbd-incomplete-downloads
+      existingClaim: sabnzbd-nfs-incomplete-downloads
       chown: false
     media:
       - name: complete
-        existingClaim: sabnzbd-complete
+        existingClaim: sabnzbd-nfs-complete
         mountPath: /complete-downloads
       - name: tv-shows
-        existingClaim: sabnzbd-tv-shows
+        existingClaim: sabnzbd-nfs-tv-shows
         mountPath: /data/tv-shows
       - name: movies
-        existingClaim: sabnzbd-movies
+        existingClaim: sabnzbd-nfs-movies
         mountPath: /data/movies
       - name: other-videos
-        existingClaim: sabnzbd-other-videos
+        existingClaim: sabnzbd-nfs-other-videos
         mountPath: /data/other
       - name: music
-        existingClaim: sabnzbd-music
+        existingClaim: sabnzbd-nfs-music
         mountPath: /data/music
       - name: books
-        existingClaim: sabnzbd-books
+        existingClaim: sabnzbd-nfs-books
         mountPath: /data/books
       - name: comics-mylar1
-        existingClaim: sabnzbd-comics-mylar1
+        existingClaim: sabnzbd-nfs-comics-mylar1
         mountPath: /data/comics-mylar1
       - name: comics-mylar2
-        existingClaim: sabnzbd-comics-mylar2
+        existingClaim: sabnzbd-nfs-comics-mylar2
         mountPath: /data/comics-mylar2
       - name: comics-mylar3
-        existingClaim: sabnzbd-comics-mylar3
+        existingClaim: sabnzbd-nfs-comics-mylar3
         mountPath: /data/comics-mylar3
 
   httpRoute:
