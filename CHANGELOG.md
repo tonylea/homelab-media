@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.6.0](https://github.com/tonylea/homelab-media/compare/v1.5.0...v1.6.0) (2026-12-31)
+
+### Features
+
+* **komga:** read the comics over NFS ([922d996](https://github.com/tonylea/homelab-media/commit/922d996ca5cd0507c48b677bb67d31dd9c747dcc))
+
 ## [1.5.0](https://github.com/tonylea/homelab-media/compare/v1.4.0...v1.5.0) (2026-12-31)
 
 ### Features
