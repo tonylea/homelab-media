@@ -19,4 +19,4 @@ The homelab's domains and the cluster's internal details (IP addresses, NFS expo
 - **Terraform:** reads them from 1Password with the read-only token `op_service_account_token`, which `terraform/terrakube` in `homelab-platform` sets on every workspace.
 - **Playbooks:** Semaphore passes them as variables named after the `global` keys in snake_case, such as `nfs_exports`, set from 1Password by `terraform/semaphore` in `homelab-platform`.
 
-Nodes carry the labels `iot-vlan: "true"` and `drives: "true"`, which charts select on.
+Nodes carry the labels `iot-vlan: "true"`, `drives: "true"` and `k3s-data-disk` (`ssd`, `hdd` or `microsd`), which charts select on.
