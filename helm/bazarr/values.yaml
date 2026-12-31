@@ -1,8 +1,8 @@
 global:
+  baseDomain: ""
   storageClasses:
     longhorn: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -39,12 +39,12 @@ bazarr:
 
   persistence:
     config:
-      existingClaim: bazarr-config
+      existingClaim: bazarr-nfs-config
     data:
       - name: tv-shows
-        existingClaim: bazarr-tv-shows
+        existingClaim: bazarr-nfs-tv-shows
       - name: movies
-        existingClaim: bazarr-movies
+        existingClaim: bazarr-nfs-movies
 
   httpRoute:
     enabled: true

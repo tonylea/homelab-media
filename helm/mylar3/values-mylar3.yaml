@@ -12,7 +12,7 @@ nfs:
 mylar3:
   persistence:
     cache:
-      existingClaim: mylar3-cache
+      existingClaim: mylar3-nfs-cache
     data:
       - name: comics
-        existingClaim: mylar3-comics
+        existingClaim: mylar3-nfs-comics

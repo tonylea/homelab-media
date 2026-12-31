@@ -1,6 +1,6 @@
 global:
+  baseDomain: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -34,13 +34,13 @@ tdarr:
 
   persistence:
     server:
-      existingClaim: tdarr-server
+      existingClaim: tdarr-nfs-server
     media:
       - name: tv-shows
-        existingClaim: tdarr-tv-shows
+        existingClaim: tdarr-nfs-tv-shows
         mountPath: /media/tv-shows
       - name: movies
-        existingClaim: tdarr-movies
+        existingClaim: tdarr-nfs-movies
         mountPath: /media/movies
 
   httpRoute:

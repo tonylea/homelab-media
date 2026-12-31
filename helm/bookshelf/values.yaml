@@ -1,8 +1,8 @@
 global:
+  baseDomain: ""
   storageClasses:
     longhorn: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -43,12 +43,12 @@ bookshelf:
 
   persistence:
     config:
-      existingClaim: bookshelf-config
+      existingClaim: bookshelf-nfs-config
     data:
       - name: books
-        existingClaim: bookshelf-books
+        existingClaim: bookshelf-nfs-books
       - name: audiobooks
-        existingClaim: bookshelf-audiobooks
+        existingClaim: bookshelf-nfs-audiobooks
 
   httpRoute:
     enabled: true

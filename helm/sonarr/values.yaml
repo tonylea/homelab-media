@@ -1,8 +1,8 @@
 global:
+  baseDomain: ""
   storageClasses:
     longhorn: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -45,10 +45,10 @@ sonarr:
 
   persistence:
     config:
-      existingClaim: sonarr-config
+      existingClaim: sonarr-nfs-config
     data:
       - name: tv-shows
-        existingClaim: sonarr-tv-shows
+        existingClaim: sonarr-nfs-tv-shows
 
   httpRoute:
     enabled: true

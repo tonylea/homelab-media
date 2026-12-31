@@ -1,6 +1,6 @@
 global:
+  baseDomain: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -27,7 +27,7 @@ recyclarr:
       memory: 256Mi
 
   persistence:
-    existingClaim: recyclarr-config
+    existingClaim: recyclarr-nfs-config
 
   configs:
     sonarr.yml: |

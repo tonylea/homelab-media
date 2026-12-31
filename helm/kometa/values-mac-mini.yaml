@@ -14,7 +14,7 @@ kometa:
   schedule: "0 1 * * *"
 
   assets:
-    existingClaim: kometa-mac-mini-assets
+    existingClaim: kometa-mac-mini-nfs-assets
 
   backups:
     existingClaim: kometa-mac-mini-backups

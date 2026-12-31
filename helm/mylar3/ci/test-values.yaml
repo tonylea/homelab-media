@@ -1,6 +1,6 @@
 global:
+  baseDomain: example.invalid
   nfs:
-    server: 192.0.2.10
     exports:
       sabrent: /exports/sabrent
       samsung-t5: /exports/samsung-t5
@@ -17,4 +17,4 @@ mylar3:
   persistence:
     data:
       - name: comics
-        existingClaim: mylar1-comics
+        existingClaim: mylar1-nfs-comics

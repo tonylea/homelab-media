@@ -1,6 +1,6 @@
 global:
+  baseDomain: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -52,7 +52,7 @@ romm:
   library:
     volume:
       persistentVolumeClaim:
-        claimName: romm-library
+        claimName: romm-nfs-library
 
   httpRoute:
     enabled: true

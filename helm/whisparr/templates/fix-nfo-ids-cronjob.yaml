@@ -61,4 +61,4 @@ spec:
                 name: {{ .Release.Name }}-fix-nfo-ids
             - name: {{ $scenes.name }}
               persistentVolumeClaim:
-                claimName: {{ .Release.Name }}-{{ $scenes.name }}
+                claimName: {{ .Release.Name }}-nfs-{{ $scenes.name }}

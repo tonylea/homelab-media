@@ -1,6 +1,6 @@
 global:
+  baseDomain: ""
   nfs:
-    server: ""
     exports: {}
 
 nfs:
@@ -23,7 +23,7 @@ tubearchivist:
     snapshotDir: /usr/share/elasticsearch/data/snapshot
 
   media:
-    existingClaim: tubearchivist-library
+    existingClaim: tubearchivist-nfs-library
 
   resources:
     requests:
@@ -32,7 +32,7 @@ tubearchivist:
 
   persistence:
     download:
-      existingClaim: tubearchivist-downloads
+      existingClaim: tubearchivist-nfs-downloads
 
   redis:
     resources:
