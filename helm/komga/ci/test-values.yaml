@@ -4,3 +4,8 @@ global:
     external:
       name: external-gateway
       namespace: gateway-namespace
+  nfs:
+    exports:
+      sabrent: /exports/sabrent
+      samsung-t5: /exports/samsung-t5
+      samsung-t7: /exports/samsung-t7
