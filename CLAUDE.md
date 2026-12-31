@@ -17,7 +17,7 @@ CI runs on pull requests through reusable workflows in `tonylea/ci-templates`, p
 - **Charts wrap the best source.** Wrap an upstream chart only if it's official, or widely used and well supported by the community, and it does what the app needs; otherwise build our own `helm-chart-*` repo, created from `template-helm-chart` by `terraform/github` in `homelab-platform`. A small job, such as a single Job or CronJob with no web UI and no storage of its own, gets its templates in its own chart folder here instead of a chart repo. Read `docs/argo-settings-file.md` when adding an app or changing how Argo deploys one.
 - **Metrics, logs and traces are collected wherever the app exposes them**, metrics through a `ServiceMonitor` or `PodMonitor`. Where an app exposes no metrics or logs, raise it with the user, who decides whether an exporter or sidecar is added. Where an app exposes no traces, Traefik's traces stand in, with no sidecar added for them.
 - **Every web UI has a URL.** An HTTPRoute on the internal Gateway as `<name>.internal.<baseDomain>`. An app made public, only with the user's sign-off, also gets an HTTPRoute on the external Gateway as `<name>.<baseDomain>`, which reaches the internet through the Cloudflare tunnel. external-dns makes the records for both.
-- **Molecule tests the playbook's own tasks**, leaving the roles it applies to their own repos' tests.
+- **Ansible roles are tested with Molecule, in their own repos.** The playbooks here have no Molecule tests.
 - **Code is written fresh for this repo.** Research upstream charts, images and app code freely. Copying code from another of the user's repos needs the user's explicit sign-off: code being in another repo isn't proof it's correct, there or here, and copying it carries its mistakes into this repo.
 
 ## Comments
@@ -43,7 +43,7 @@ Judge the change itself; exactly one of these describes it.
 - `perf`: keeps the behaviour and uses less time, CPU, memory or storage, such as right-sized requests.
 - `ci`: changes GitHub Actions workflows or their scripts.
 - `docs`: changes documentation for people: the README and other Markdown, apart from `CLAUDE.md`.
-- `test`: changes tests: test files, fixtures, Molecule scenarios.
+- `test`: changes tests: test files, fixtures.
 - `style`: changes formatting and nothing else: whitespace, `terraform fmt`, line wrapping.
 - `refactor`: restructures code (renames, splits, moves) so it does exactly what it did before.
 - `chore`: changes no behaviour and isn't code structure: removing comments, editing `CLAUDE.md`, tidying tool config (`.gitignore`, lint and editor settings), release commits.
