@@ -1,6 +1,6 @@
 global:
+  baseDomain: ""
   nfs:
-    server: ""
     exports: {}
 
 image: docker.io/library/busybox:1.37.0

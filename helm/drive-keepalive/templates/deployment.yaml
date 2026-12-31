@@ -69,5 +69,5 @@ spec:
         {{- range .Values.nfs.volumes }}
         - name: {{ .name }}
           persistentVolumeClaim:
-            claimName: {{ $.Release.Name }}-{{ .name }}
+            claimName: {{ $.Release.Name }}-nfs-{{ .name }}
         {{- end }}
