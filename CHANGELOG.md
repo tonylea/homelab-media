@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.8.0](https://github.com/tonylea/homelab-media/compare/v1.7.0...v1.8.0) (2027-01-01)
+
+### Features
+
+* **romm:** let the TrimUI Brick Pro reach RomM ([2ba2953](https://github.com/tonylea/homelab-media/commit/2ba29537e5fbfa7a35eb6a3de56cffde3a418b10))
+
+### Documentation
+
+* remove the out-of-date UniFi naming rule ([08637c8](https://github.com/tonylea/homelab-media/commit/08637c8189cdacf4d76c4314179b39cd1ba0421d))
+
 ## [1.7.0](https://github.com/tonylea/homelab-media/compare/v1.6.0...v1.7.0) (2027-01-01)
 
 ### Features
