@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.7.0](https://github.com/tonylea/homelab-media/compare/v1.6.0...v1.7.0) (2027-01-01)
+
+### Features
+
+* **ansible:** create the folder RomM's artwork is kept in ([8cc9611](https://github.com/tonylea/homelab-media/commit/8cc9611ba57bfd3ebd1507280f2622fc8863d28d))
+* **romm:** bring RomM back with its artwork on NFS ([a849919](https://github.com/tonylea/homelab-media/commit/a849919d35483128b7625a1aaa9019ed03463c0b))
+
+### Documentation
+
+* list the k3s-data-disk node label ([908ef93](https://github.com/tonylea/homelab-media/commit/908ef93ae34597a8f006cfae11dffd2b591ae6b8))
+
 ## [1.6.0](https://github.com/tonylea/homelab-media/compare/v1.5.0...v1.6.0) (2026-12-31)
 
 ### Features
