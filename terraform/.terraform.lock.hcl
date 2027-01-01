@@ -3,7 +3,7 @@
 
 provider "registry.terraform.io/1password/onepassword" {
   version     = "3.4.1"
-  constraints = "3.4.1"
+  constraints = "~> 3.4.0"
   hashes = [
     "h1:IKVx5aNZL6x/a/sPG6ZQAILVnEYjs1i34NqtlOGAiao=",
     "h1:nhUczwyMg0jt5BsEocToG5oztI6RuNqUB9IQ7kLauhs=",
@@ -21,7 +21,7 @@ provider "registry.terraform.io/1password/onepassword" {
 
 provider "registry.terraform.io/ubiquiti-community/unifi" {
   version     = "0.65.0"
-  constraints = "0.65.0"
+  constraints = "~> 0.65.0"
   hashes = [
     "h1:89NXEqU4oXX5u11xLiSa7cwV3GBvY9Epr/D1vdvb95M=",
     "h1:O0i/YMYoaN1pdyDPlOukD20+XUqpWJQOlaxR2EwENzQ=",
