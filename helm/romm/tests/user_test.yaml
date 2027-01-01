@@ -1,0 +1,14 @@
+suite: database user
+templates:
+  - templates/user.yaml
+release:
+  name: romm
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+tests:
+  - it: allows enough connections for a scan's workers
+    asserts:
+      - equal:
+          path: spec.maxUserConnections
+          value: 50
