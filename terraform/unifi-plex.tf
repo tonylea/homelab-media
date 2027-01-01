@@ -1,7 +1,3 @@
-data "unifi_firewall_zone" "internal" {
-  name = "Internal"
-}
-
 data "unifi_network" "k3s" {
   name = "V30 Compute Services - k3s & LLM"
 }
