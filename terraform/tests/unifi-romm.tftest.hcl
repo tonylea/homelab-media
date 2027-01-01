@@ -26,6 +26,11 @@ run "only_the_brick_reaches_only_https_on_traefik" {
     )
     error_message = "the policy must open only Traefik's HTTPS port, and only to the Brick"
   }
+
+  assert {
+    condition     = unifi_firewall_policy.trimui_brick_pro_to_traefik.create_allow_respond
+    error_message = "Traefik's replies must be let back to the Brick"
+  }
 }
 
 run "a_mac_unifi_would_rewrite_is_rejected" {
