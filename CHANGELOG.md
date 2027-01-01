@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.8.1](https://github.com/tonylea/homelab-media/compare/v1.8.0...v1.8.1) (2027-01-01)
+
+### Bug Fixes
+
+* **romm:** let scans open enough database connections ([c7e6155](https://github.com/tonylea/homelab-media/commit/c7e61557ed968912edbcf253c8aa2b45d4fbec19))
+
 ## [1.8.0](https://github.com/tonylea/homelab-media/compare/v1.7.0...v1.8.0) (2027-01-01)
 
 ### Features
