@@ -13,7 +13,7 @@ run "each_plex_is_reached_from_the_internet_on_its_own_port" {
   command = plan
 
   module {
-    source = "./modules/plex"
+    source = "./modules/unifi-plex"
   }
 
   assert {
@@ -39,7 +39,7 @@ run "k3s_reaches_only_plex_on_the_mac_mini" {
   command = plan
 
   module {
-    source = "./modules/plex"
+    source = "./modules/unifi-plex"
   }
 
   assert {
@@ -59,7 +59,7 @@ run "plex2_is_an_alias_of_the_mac_mini" {
   command = plan
 
   module {
-    source = "./modules/plex"
+    source = "./modules/unifi-plex"
   }
 
   assert {

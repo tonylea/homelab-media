@@ -7,7 +7,7 @@ data "unifi_network" "k3s" {
 }
 
 module "plex" {
-  source = "./modules/plex"
+  source = "./modules/unifi-plex"
 
   internal_zone         = local.internal_zone
   load_balancer_address = local.cluster_values["load-balancer-ips-plex"]
