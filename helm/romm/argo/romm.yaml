@@ -1,0 +1,16 @@
+namespace: media
+clusterValues:
+  - value: romm.env.ROMM_BASE_URL
+    from: baseDomain
+    format: 'https://romm.internal.%s'
+  - value: romm.persistence.assets.storageClassName
+    from: storageClasses.longhorn
+  - value: romm.httpRoute.parentRefs[0].name
+    from: gateways.internal.name
+  - value: romm.httpRoute.parentRefs[0].namespace
+    from: gateways.internal.namespace
+  - value: romm.httpRoute.hostnames[0]
+    from: baseDomain
+    format: 'romm.internal.%s'
+syncOptions:
+  - CreateNamespace=true

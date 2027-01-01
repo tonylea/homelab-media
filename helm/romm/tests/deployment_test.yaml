@@ -1,0 +1,47 @@
+suite: pod
+templates:
+  - charts/romm/templates/deployment.yaml
+release:
+  name: romm
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+tests:
+  - it: mounts the NFS claim at the resources path
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: resources
+            mountPath: /romm/resources
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: resources
+            persistentVolumeClaim:
+              claimName: romm-nfs-resources
+  - it: mounts the assets claim the chart makes
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: assets
+            persistentVolumeClaim:
+              claimName: romm-assets
+  - it: keeps the redis data in an emptyDir
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: redis-data
+            emptyDir: {}
+  - it: keeps RomM off nodes whose k3s data is on a microSD card
+    asserts:
+      - equal:
+          path: spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms
+          value:
+            - matchExpressions:
+                - key: k3s-data-disk
+                  operator: NotIn
+                  values:
+                    - microsd

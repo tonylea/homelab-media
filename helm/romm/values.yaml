@@ -9,6 +9,10 @@ nfs:
       export: crucial
       subPath: Games
       capacity: 1000G
+    - name: resources
+      export: kingston
+      subPath: config-data/romm
+      capacity: 480G
 
 romm:
   timezone: Europe/London
@@ -43,11 +47,21 @@ romm:
 
   persistence:
     resources:
-      size: 5Gi
+      existingClaim: romm-nfs-resources
     assets:
       size: 2Gi
     redisData:
-      size: 1Gi
+      enabled: false
+
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: k3s-data-disk
+                operator: NotIn
+                values:
+                  - microsd
 
   library:
     volume:

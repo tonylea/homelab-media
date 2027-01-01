@@ -48,6 +48,7 @@
           - config-data/lidarr
           - config-data/radarr
           - config-data/recyclarr
+          - config-data/romm
           - config-data/sonarr
           - config-data/tdarr
       - path: "{{ nfs_exports_sabrent }}"

@@ -1,0 +1,19 @@
+suite: claims the chart makes
+templates:
+  - charts/romm/templates/persistentvolumeclaim.yaml
+release:
+  name: romm
+  namespace: media
+values:
+  - ../ci/test-values.yaml
+tests:
+  - it: makes only the assets claim
+    asserts:
+      - hasDocuments:
+          count: 1
+      - equal:
+          path: metadata.name
+          value: romm-assets
+      - equal:
+          path: spec.resources.requests.storage
+          value: 2Gi

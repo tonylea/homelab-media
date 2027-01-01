@@ -3,3 +3,4 @@ global:
   nfs:
     exports:
       crucial: /exports/crucial
+      kingston: /exports/kingston

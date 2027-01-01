@@ -21,6 +21,23 @@ tests:
       - equal:
           path: spec.volumeName
           value: romm-nfs-library
+  - it: mounts the resources volume from its folder in the kingston export
+    documentIndex: 2
+    asserts:
+      - equal:
+          path: spec.nfs
+          value:
+            server: nfs.internal.example.invalid
+            path: /exports/kingston/config-data/romm
+      - equal:
+          path: spec.capacity.storage
+          value: 480G
+  - it: binds the resources claim to its own volume
+    documentIndex: 3
+    asserts:
+      - equal:
+          path: spec.volumeName
+          value: romm-nfs-resources
   - it: refuses to render a volume whose export isn't known
     set:
       nfs.volumes:
